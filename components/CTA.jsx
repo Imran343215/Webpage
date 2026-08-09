@@ -1,0 +1,72 @@
+"use client";
+
+import { useState } from "react";
+import { Reveal } from "./Reveal";
+import { Icon } from "./Icons";
+
+export default function CTA() {
+  const [sent, setSent] = useState(false);
+  const [email, setEmail] = useState("");
+
+  const submit = (e) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setSent(true);
+  };
+
+  return (
+    <section id="contact" className="section" style={{ paddingBottom: "5rem" }}>
+      <div className="container">
+        <Reveal>
+          <div className="cta-panel">
+            <div className="cta-glow" />
+            <div className="cta-content">
+              <span className="eyebrow">
+                <Icon name="rocket" size={14} /> Let's build together
+              </span>
+              <h2 className="section-title">
+                Ready to make your website{" "}
+                <span className="gradient-text-hot">unforgettable?</span>
+              </h2>
+              <p className="section-sub center">
+                Tell us where you want to go. We'll reply within one business
+                day with honest next steps — free audit included.
+              </p>
+
+              {sent ? (
+                <div className="cta-success">
+                  <span className="success-check">
+                    <Icon name="check" size={22} />
+                  </span>
+                  <div>
+                    <strong>You're on the list!</strong>
+                    <p>We'll get back to you within 24 hours.</p>
+                  </div>
+                </div>
+              ) : (
+                <form className="cta-form" onSubmit={submit}>
+                  <input
+                    type="email"
+                    required
+                    placeholder="work@yourcompany.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    aria-label="Email address"
+                  />
+                  <button type="submit" className="btn btn-primary">
+                    Get my free audit <Icon name="arrow" size={16} />
+                  </button>
+                </form>
+              )}
+
+              <p className="cta-note">
+                <Icon name="shield" size={14} /> No spam. No pressure. Just a
+                clear roadmap.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
