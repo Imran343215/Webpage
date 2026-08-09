@@ -7,11 +7,11 @@ const cols = [
   },
   {
     title: "Services",
-    links: ["Corporate Sites", "B2B Platforms", "E-commerce", "Web Apps", "CRO"],
+    links: ["Corporate Sites", "E-commerce", "B2B & SaaS", "Motion", "Web Apps"],
   },
   {
     title: "Resources",
-    links: ["Case Studies", "Blog", "Pricing", "FAQ", "Partnerships"],
+    links: ["Case Studies", "Blog", "FAQ", "Pricing", "Partnerships"],
   },
 ];
 
@@ -30,8 +30,8 @@ export default function Footer() {
               Webscape<span className="gradient-text">.</span>
             </a>
             <p>
-              We design and build websites and B2B platforms that turn
-              attention into revenue.
+              A design &amp; development studio creating high-end websites for
+              businesses of every kind — beautiful, animated, and built to perform.
             </p>
             <div className="socials">
               {socials.map((s) => (

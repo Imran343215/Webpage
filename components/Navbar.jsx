@@ -8,9 +8,9 @@ import { EASE } from "./Reveal";
 const links = [
   { label: "Services", href: "#services" },
   { label: "Work", href: "#work" },
-  { label: "Process", href: "#process" },
-  { label: "Results", href: "#stats" },
-  { label: "Reviews", href: "#testimonials" },
+  { label: "Why us", href: "#why" },
+  { label: "About", href: "#about" },
+  { label: "FAQ", href: "#faq" },
 ];
 
 export default function Navbar() {
@@ -23,6 +23,18 @@ export default function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Scroll to a section explicitly so mobile-menu clicking works even
+  // though the menu (and its <a>) is unmounted by React on close.
+  const handleNav = (e, href) => {
+    e.preventDefault();
+    setOpen(false);
+    const target = document.querySelector(href);
+    if (!target) return;
+    setTimeout(() => {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 120);
+  };
 
   return (
     <motion.header
@@ -87,7 +99,7 @@ export default function Navbar() {
                 <motion.a
                   key={l.href}
                   href={l.href}
-                  onClick={() => setOpen(false)}
+                  onClick={(e) => handleNav(e, l.href)}
                   initial={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.05 * i, duration: 0.35 }}
@@ -98,7 +110,7 @@ export default function Navbar() {
               <a
                 href="#contact"
                 className="btn btn-primary mobile-cta"
-                onClick={() => setOpen(false)}
+                onClick={(e) => handleNav(e, "#contact")}
               >
                 Start a project <Icon name="arrow" size={16} />
               </a>

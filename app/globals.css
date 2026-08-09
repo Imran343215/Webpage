@@ -147,6 +147,10 @@ button { font-family: inherit; cursor: pointer; }
 .center { text-align: center; }
 .center .section-sub { margin-inline: auto; }
 
+@media (max-width: 720px) {
+  .hide-mobile { display: none; }
+}
+
 /* ---------- Animated backgrounds ---------- */
 
 .aurora {

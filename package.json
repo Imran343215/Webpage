@@ -6,12 +6,18 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "inspect": "node scripts/inspect.mjs",
+    "audit": "node scripts/audit.mjs && node scripts/verify-scroll.mjs && node scripts/pixel-audit.mjs"
   },
   "dependencies": {
     "framer-motion": "^11.5.4",
     "next": "14.2.35",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "pngjs": "^7.0.0",
+    "puppeteer-core": "^25.5.0"
   }
 }

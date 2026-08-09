@@ -6,26 +6,26 @@ import { Icon } from "./Icons";
 const steps = [
   {
     no: "01",
-    title: "Discover & Strategize",
-    desc: "We audit your market, competitors and funnel. Then we define the positioning and success metrics that matter.",
+    title: "Discover & strategize",
+    desc: "We learn your brand, audience, and goals — then define the structure, messaging, and success metrics for the build.",
     icon: "search",
   },
   {
     no: "02",
-    title: "Design the Experience",
-    desc: "Wireframes evolve into polished, animated interfaces — validated with real users before a single line of code.",
+    title: "Design the experience",
+    desc: "Wireframes become polished, animated interfaces — reviewed with you before we write production code.",
     icon: "paint",
   },
   {
     no: "03",
-    title: "Engineer for Speed",
-    desc: "Clean, accessible, SEO-ready builds. We ship fast, test everything, and obsess over every millisecond.",
+    title: "Build & refine",
+    desc: "Clean, fast, accessible development with purposeful motion. We test across devices and obsess over the details.",
     icon: "code",
   },
   {
     no: "04",
-    title: "Launch & Grow",
-    desc: "We go live together, then monitor, iterate and optimize. Your site improves the day after launch — and every day after.",
+    title: "Launch & support",
+    desc: "We go live together, hand over clear docs, and stay available for iteration, content updates, and growth.",
     icon: "rocket",
   },
 ];
@@ -39,11 +39,12 @@ export default function Process() {
             <Icon name="layers" size={14} /> How we work
           </span>
           <h2 className="section-title">
-            From first call to <span className="gradient-text">launch day</span>
+            From first brief to a confident{" "}
+            <span className="gradient-text">launch</span>
           </h2>
           <p className="section-sub">
-            A transparent four-step process designed to keep your team in the
-            loop and your launch date in view.
+            A transparent process designed for clear milestones, fast feedback,
+            and a launch date you can actually plan around.
           </p>
         </Reveal>
 

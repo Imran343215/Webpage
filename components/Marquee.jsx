@@ -13,7 +13,7 @@ export default function Marquee() {
   const row = [...brands, ...brands];
   return (
     <section className="marquee-section" aria-label="Companies we work with">
-      <p className="marquee-label">Trusted by growing companies worldwide</p>
+      <p className="marquee-label">Trusted by ambitious brands worldwide</p>
       <div className="marquee">
         <div className="marquee-track">
           {row.map((b, i) => (

@@ -9,13 +9,13 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata = {
-  title: "Webscape Studio — Websites & B2B Platforms that Convert",
+  title: "Webscape Studio — Design & Development for Brands That Stand Out",
   description:
-    "Webscape Studio designs and builds stunning websites and B2B platforms that turn visitors into customers. Strategy, design, engineering — under one roof.",
+    "Webscape is a design and development studio that creates high-end websites for businesses of every kind — corporate, e-commerce, B2B, SaaS, and more.",
   openGraph: {
-    title: "Webscape Studio — Websites that Convert",
+    title: "Webscape Studio — Websites That Help Brands Stand Out",
     description:
-      "We design and build high-performance websites and B2B platforms for companies that mean business.",
+      "Strategy, motion, and engineering under one roof. We design and build exceptional websites for ambitious brands.",
     type: "website",
   },
 };

@@ -25,12 +25,12 @@ export default function CTA() {
                 <Icon name="rocket" size={14} /> Let's build together
               </span>
               <h2 className="section-title">
-                Ready to make your website{" "}
-                <span className="gradient-text-hot">unforgettable?</span>
+                Ready for a website you're{" "}
+                <span className="gradient-text-hot">proud to share?</span>
               </h2>
               <p className="section-sub center">
-                Tell us where you want to go. We'll reply within one business
-                day with honest next steps — free audit included.
+                Tell us about your business and goals. We'll reply within one
+                business day with honest next steps — free site review included.
               </p>
 
               {sent ? (
@@ -48,20 +48,20 @@ export default function CTA() {
                   <input
                     type="email"
                     required
-                    placeholder="work@yourcompany.com"
+                    placeholder="you@yourcompany.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     aria-label="Email address"
                   />
                   <button type="submit" className="btn btn-primary">
-                    Get my free audit <Icon name="arrow" size={16} />
+                    Start a project <Icon name="arrow" size={16} />
                   </button>
                 </form>
               )}
 
               <p className="cta-note">
                 <Icon name="shield" size={14} /> No spam. No pressure. Just a
-                clear roadmap.
+                clear plan for your next website.
               </p>
             </div>
           </div>

@@ -6,7 +6,7 @@ import { Icon } from "./Icons";
 const testimonials = [
   {
     quote:
-      "Webscape rebuilt our corporate site and it still feels like science fiction. Demo requests tripled in the first quarter. Best agency decision we've made.",
+      "Webscape rebuilt our corporate site and it still feels fresh years later. Enquiries more than doubled in the first quarter — best agency decision we've made.",
     name: "Sarah Kline",
     role: "VP Marketing, NovaBank",
     initials: "SK",
@@ -14,7 +14,7 @@ const testimonials = [
   },
   {
     quote:
-      "They shipped our B2B portal in nine weeks — our previous agency estimated six months. The platform runs flawlessly at 60k users a month.",
+      "They shipped our client portal in nine weeks — our previous agency estimated six months. The experience looks premium and runs flawlessly.",
     name: "Marcus Osei",
     role: "CTO, OrbitPay",
     initials: "MO",
@@ -22,7 +22,7 @@ const testimonials = [
   },
   {
     quote:
-      "Our page loads in under half a second and bookings doubled. Their team thinks like business people, not just designers. That's rare.",
+      "Our site loads in under half a second and bookings doubled. Their team thinks like business partners, not just designers. That's rare.",
     name: "Elena Ruiz",
     role: "Founder, Fieldstone",
     initials: "ER",
@@ -43,7 +43,8 @@ export default function Testimonials() {
             <span className="gradient-text">for it</span>
           </h2>
           <p className="section-sub">
-            Real words from the founders and marketing teams we build for.
+            Real feedback from founders and marketing leaders we build websites
+            for.
           </p>
         </Reveal>
 

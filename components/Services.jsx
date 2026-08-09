@@ -7,43 +7,43 @@ const services = [
   {
     icon: "globe",
     title: "Corporate & Marketing Sites",
-    desc: "Brand-first websites that tell your story with cinematic design, scroll animations and copy that converts.",
-    tags: ["CMS", "SEO", "Animations"],
+    desc: "Brand-first websites with clear storytelling, scroll animation, and copy that turns visitors into enquiries.",
+    tags: ["CMS", "SEO", "Brand"],
     grad: "linear-gradient(135deg, rgba(124,92,255,0.9), rgba(0,212,255,0.85))",
   },
   {
     icon: "layers",
-    title: "B2B Platforms & Portals",
-    desc: "Client portals, dashboards and multi-vendor platforms — built for complex workflows with enterprise-grade security.",
-    tags: ["Portals", "Dashboards", "SaaS"],
+    title: "B2B & SaaS Websites",
+    desc: "Product and company sites that explain complex offers simply — and guide buyers toward demos or sales calls.",
+    tags: ["Product", "Landings", "Pipeline"],
     grad: "linear-gradient(135deg, rgba(0,212,255,0.9), rgba(46,196,182,0.85))",
   },
   {
     icon: "cart",
     title: "E-commerce Stores",
-    desc: "Blazing-fast storefronts with frictionless checkout, smart search and tools that turn browsers into buyers.",
-    tags: ["Headless", "Payments", "Analytics"],
+    desc: "Fast storefronts with smooth checkout, smart search, and design that turns browsers into buyers.",
+    tags: ["Headless", "Payments", "UX"],
     grad: "linear-gradient(135deg, rgba(255,95,176,0.9), rgba(255,159,28,0.85))",
+  },
+  {
+    icon: "spark",
+    title: "Motion & Interaction",
+    desc: "Cinematic scroll, micro-interactions, and purposeful animation that make your site feel premium — not noisy.",
+    tags: ["Scroll", "UI Motion", "Story"],
+    grad: "linear-gradient(135deg, rgba(255,159,28,0.9), rgba(124,92,255,0.85))",
   },
   {
     icon: "paint",
     title: "UI/UX & Design Systems",
-    desc: "Research-led interfaces and scalable design systems that keep your product consistent across every touchpoint.",
-    tags: ["Research", "Prototyping", "Systems"],
-    grad: "linear-gradient(135deg, rgba(255,159,28,0.9), rgba(124,92,255,0.85))",
-  },
-  {
-    icon: "rocket",
-    title: "Performance & CRO",
-    desc: "We measure, test and tune — so your site loads in milliseconds and every visit is pushed toward conversion.",
-    tags: ["A/B Testing", "Speed", "CRO"],
+    desc: "Research-led interfaces and scalable systems so every page, product screen, and campaign stays consistent.",
+    tags: ["Research", "Systems", "UI"],
     grad: "linear-gradient(135deg, rgba(46,196,182,0.9), rgba(0,212,255,0.85))",
   },
   {
     icon: "code",
-    title: "Web Apps & Integrations",
-    desc: "Custom web applications and API integrations that connect your marketing site to the systems that run your business.",
-    tags: ["APIs", "Automation", "Custom"],
+    title: "Web Apps & Portals",
+    desc: "Custom web apps, client portals, and integrations that connect your website to the tools that run your business.",
+    tags: ["Apps", "APIs", "Dashboards"],
     grad: "linear-gradient(135deg, rgba(124,92,255,0.9), rgba(255,95,176,0.85))",
   },
 ];
@@ -57,12 +57,12 @@ export default function Services() {
             <Icon name="spark" size={14} /> What we do
           </span>
           <h2 className="section-title">
-            Everything your brand needs <br className="hide-mobile" />
-            <span className="gradient-text">to win online</span>
+            Full-service web design <br className="hide-mobile" />
+            <span className="gradient-text">&amp; development</span>
           </h2>
           <p className="section-sub">
-            From a bold new homepage to a full B2B platform — one senior team,
-            zero hand-offs, delivered with the polish your business deserves.
+            From a new company homepage to a full online store or platform —
+            one senior team owns strategy, design, motion, and engineering.
           </p>
         </Reveal>
 

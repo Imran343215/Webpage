@@ -7,38 +7,38 @@ import { Icon } from "./Icons";
 const projects = [
   {
     title: "NovaBank — Corporate Site",
-    cat: "B2B · Financial",
+    cat: "Corporate · Finance",
     span: "wide",
     art: "art-1",
-    result: "+212% qualified demo requests",
+    result: "+212% qualified enquiries",
   },
   {
-    title: "OrbitPay — Merchant Portal",
-    cat: "B2B Platform · Fintech",
+    title: "OrbitPay — Client Portal",
+    cat: "Web App · Fintech",
     span: null,
     art: "art-2",
     result: "60k+ monthly active users",
   },
   {
-    title: "Fieldstone — Real Estate",
-    cat: "Marketing Site",
+    title: "Fieldstone — Marketing Site",
+    cat: "Brand · Real Estate",
     span: null,
     art: "art-3",
-    result: "0.4s page load · #1 on SERP",
+    result: "0.4s load · #1 on SERP",
   },
   {
-    title: "VertexLogix — SaaS Landing",
-    cat: "B2B · Tech",
+    title: "VertexLogix — Product Site",
+    cat: "SaaS · Technology",
     span: "wide",
     art: "art-4",
-    result: "+38% trial signups in 60 days",
+    result: "+38% signups in 60 days",
   },
   {
-    title: "Meridian & Co — Brand Refresh",
-    cat: "Corporate · Design System",
+    title: "Meridian — Brand System",
+    cat: "Identity · Design System",
     span: null,
     art: "art-5",
-    result: "Rebrand shipped in 4 weeks",
+    result: "System shipped in 4 weeks",
   },
 ];
 
@@ -61,7 +61,8 @@ export default function Portfolio() {
               <Icon name="layers" size={14} /> Selected work
             </span>
             <h2 className="section-title">
-              Projects that move <span className="gradient-text">revenue</span>
+              Work that makes brands{" "}
+              <span className="gradient-text">look their best</span>
             </h2>
           </Reveal>
           <Reveal delay={0.15}>
@@ -98,50 +99,86 @@ function WorkCard({ p, index }) {
     >
       <div className="art">
         {p.art === "art-1" && (
-          <>
-            <div className="art-nav" />
-            <div className="art-hero" />
-            <div className="art-cards">
-              <span /><span /><span />
+          <div className="preview preview-bank">
+            <div className="preview-top">
+              <span className="preview-brand">NovaBank</span>
+              <span className="preview-chip">Private banking</span>
             </div>
-            <span className="art-coord c1" />
-            <span className="art-coord c2" />
-          </>
+            <h4>Corporate accounts that move with you</h4>
+            <p>Open, fund, and manage global treasury from one desk.</p>
+            <div className="preview-row">
+              <span>Wire in 2 min</span>
+              <span>FX at mid-market</span>
+              <span>24/7 support</span>
+            </div>
+          </div>
         )}
         {p.art === "art-2" && (
-          <>
-            <div className="art-side" />
-            <div className="art-widget w1" />
-            <div className="art-widget w2" />
-            <div className="art-bars">
-              <span /><span /><span /><span />
+          <div className="preview preview-dash">
+            <aside className="preview-side">
+              <b />
+              <i /><i /><i /><i />
+            </aside>
+            <div className="preview-main">
+              <div className="preview-stat">
+                <small>GMV today</small>
+                <strong>$184k</strong>
+              </div>
+              <div className="preview-stat accent">
+                <small>Active merchants</small>
+                <strong>2,418</strong>
+              </div>
+              <div className="preview-bars">
+                <span style={{ height: "45%" }} />
+                <span style={{ height: "70%" }} />
+                <span style={{ height: "55%" }} />
+                <span style={{ height: "88%" }} />
+                <span style={{ height: "62%" }} />
+              </div>
             </div>
-          </>
+          </div>
         )}
         {p.art === "art-3" && (
-          <>
-            <div className="art-arch" />
-            <div className="art-window win1" />
-            <div className="art-window win2" />
-            <div className="art-row row1" />
-          </>
+          <div className="preview preview-estate">
+            <div className="preview-estate-frame">
+              <span className="preview-estate-glow" />
+              <div className="preview-estate-meta">
+                <small>Listed · West End</small>
+                <strong>$2.4M</strong>
+                <em>4 bed · 3 bath · 3,200 sqft</em>
+              </div>
+            </div>
+          </div>
         )}
         {p.art === "art-4" && (
-          <>
-            <div className="art-dash" />
-            <div className="art-line-grad" />
-            <span className="art-coord c1" />
-            <span className="art-coord c2" />
-            <span className="art-coord c3" />
-          </>
+          <div className="preview preview-saas">
+            <div className="preview-saas-bar">
+              <span /><span /><span />
+              <em>vertexlogix.app / trial</em>
+            </div>
+            <div className="preview-saas-body">
+              <h4>Ship product updates your buyers notice</h4>
+              <div className="preview-saas-cta">Start free trial</div>
+              <div className="preview-saas-metrics">
+                <div><strong>+38%</strong><small>trials</small></div>
+                <div><strong>4.9★</strong><small>rating</small></div>
+                <div><strong>12d</strong><small>to launch</small></div>
+              </div>
+            </div>
+          </div>
         )}
         {p.art === "art-5" && (
-          <>
-            <div className="art-grid-box" />
-            <div className="art-circle-big" />
-            <div className="art-line-art la1" />
-            <div className="art-line-art la2" />
-          </>
+          <div className="preview preview-brand">
+            <div className="preview-brand-mark">M</div>
+            <div className="preview-brand-copy">
+              <small>Design system</small>
+              <strong>Meridian &amp; Co</strong>
+              <p>Type · color · components · motion</p>
+            </div>
+            <div className="preview-swatches">
+              <span /><span /><span /><span />
+            </div>
+          </div>
         )}
       </div>
 

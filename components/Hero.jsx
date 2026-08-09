@@ -5,7 +5,7 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Icon } from "./Icons";
 import { EASE } from "./Reveal";
 
-const headline = ["Websites", "that", "make", "people", "say", "wow."];
+const headline = ["Websites", "that", "help", "brands", "stand", "out."];
 
 const particles = [
   { top: "18%", left: "12%", delay: 0, size: 6 },
@@ -78,7 +78,7 @@ export default function Hero() {
           className="eyebrow"
         >
           <Icon name="spark" size={14} />
-          B2B &amp; E-commerce Web Studio
+          Design &amp; development studio
         </motion.div>
 
         <h1 className="hero-title" aria-label={headline.join(" ")}>
@@ -106,9 +106,9 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 1.8, ease: EASE }}
           className="hero-sub"
         >
-          We design and engineer high-converting websites and B2B platforms for
-          companies that want to be remembered. Strategy, story, and speed —
-          shipped in weeks, not months.
+          We design and build high-end websites for businesses of every kind —
+          corporate, e-commerce, B2B, SaaS, and more. Strategy, cinematic
+          motion, and clean engineering under one roof.
         </motion.p>
 
         <motion.div
@@ -118,10 +118,10 @@ export default function Hero() {
           className="hero-cta"
         >
           <a href="#contact" className="btn btn-primary">
-            Get a free audit <Icon name="arrow" size={16} />
+            Start a project <Icon name="arrow" size={16} />
           </a>
           <a href="#work" className="btn btn-ghost">
-            <Icon name="play" size={16} /> See our work
+            <Icon name="play" size={16} /> View our work
           </a>
         </motion.div>
 
@@ -138,28 +138,79 @@ export default function Hero() {
               <span className="dot dot-g" />
               <span className="browser-url">
                 <Icon name="search" size={13} style={{ opacity: 0.6 }} />
-                yourcompany.com
+                yourbrand.com
               </span>
             </div>
             <div className="browser-body">
-              <div className="skel-nav">
-                <span className="skel-dot" />
-                <div className="skel-links">
-                  <i /><i /><i /><i />
+              <div className="mock-nav">
+                <span className="mock-logo">
+                  <span className="mock-logo-mark" />
+                  Apex
+                </span>
+                <nav className="mock-links" aria-hidden>
+                  <span>Work</span>
+                  <span>Services</span>
+                  <span>About</span>
+                  <span>Contact</span>
+                </nav>
+                <span className="mock-nav-cta">Get started</span>
+              </div>
+
+              <div className="mock-hero">
+                <div className="mock-hero-copy">
+                  <p className="mock-kicker">Brand experience</p>
+                  <h3 className="mock-headline">
+                    A website that feels as strong as your brand.
+                  </h3>
+                  <p className="mock-sub">
+                    Beautiful design, smooth motion, and pages built to convert.
+                  </p>
+                  <div className="mock-ctas">
+                    <span className="mock-btn-primary">Explore work</span>
+                    <span className="mock-btn-ghost">Our process</span>
+                  </div>
                 </div>
-                <span className="skel-pill" />
+                <div className="mock-hero-panel" aria-hidden>
+                  <div className="mock-panel-head">
+                    <span>Engagement</span>
+                    <strong>+54%</strong>
+                  </div>
+                  <div className="mock-chart">
+                    <span style={{ height: "42%" }} />
+                    <span style={{ height: "58%" }} />
+                    <span style={{ height: "48%" }} />
+                    <span style={{ height: "72%" }} />
+                    <span style={{ height: "64%" }} />
+                    <span style={{ height: "88%" }} />
+                    <span style={{ height: "76%" }} />
+                  </div>
+                </div>
               </div>
-              <div className="skel-line" style={{ width: "62%" }} />
-              <div className="skel-line" style={{ width: "80%" }} />
-              <div className="skel-line" style={{ width: "46%" }} />
-              <div className="skel-ctas">
-                <span className="skel-btn1" />
-                <span className="skel-btn2" />
+
+              <div className="mock-features">
+                <article className="mock-feature">
+                  <span className="mock-feature-icon" style={{ color: "var(--accent-2)" }}>
+                    <Icon name="bolt" size={16} />
+                  </span>
+                  <strong>Any industry</strong>
+                  <p>Corporate, shop, SaaS, or startup.</p>
+                </article>
+                <article className="mock-feature">
+                  <span className="mock-feature-icon" style={{ color: "var(--accent)" }}>
+                    <Icon name="chart" size={16} />
+                  </span>
+                  <strong>Built to convert</strong>
+                  <p>Design that drives real enquiries.</p>
+                </article>
+                <article className="mock-feature">
+                  <span className="mock-feature-icon" style={{ color: "var(--accent-3)" }}>
+                    <Icon name="spark" size={16} />
+                  </span>
+                  <strong>Motion with purpose</strong>
+                  <p>Animation that elevates the story.</p>
+                </article>
               </div>
-              <div className="skel-cards">
-                <span /><span /><span />
-              </div>
-              <div className="skel-glow" />
+              <div className="mock-glow" />
             </div>
 
             <motion.div
@@ -172,8 +223,8 @@ export default function Hero() {
                 <Icon name="chart" size={16} />
               </span>
               <div>
-                <strong>+38%</strong>
-                <small>conversion rate</small>
+                <strong>+54%</strong>
+                <small>engagement</small>
               </div>
             </motion.div>
 

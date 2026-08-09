@@ -8,7 +8,7 @@ import { Icon } from "./Icons";
 const stats = [
   { value: 240, suffix: "+", label: "Websites launched", icon: "globe" },
   { value: 98, suffix: "%", label: "Client retention", icon: "heart" },
-  { value: 3.2, suffix: "x", label: "Avg. conversion lift", icon: "chart", decimals: 1 },
+  { value: 3.2, suffix: "x", label: "Avg. enquiry lift", icon: "chart", decimals: 1 },
   { value: 14, suffix: "", label: "Industry awards", icon: "star" },
 ];
 
@@ -42,7 +42,7 @@ export default function Stats() {
         <div className="center" style={{ marginBottom: "3.5rem" }}>
           <Reveal>
             <span className="eyebrow">
-              <Icon name="chart" size={14} /> Results that speak
+              <Icon name="chart" size={14} /> Results that compound
             </span>
           </Reveal>
         </div>
