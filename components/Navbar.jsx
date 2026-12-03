@@ -8,8 +8,8 @@ import { EASE } from "./Reveal";
 const links = [
   { label: "Services", href: "#services" },
   { label: "Work", href: "#work" },
-  { label: "Why us", href: "#why" },
-  { label: "About", href: "#about" },
+  { label: "Stack", href: "#stack" },
+  { label: "Pricing", href: "#pricing" },
   { label: "FAQ", href: "#faq" },
 ];
 
@@ -49,9 +49,9 @@ export default function Navbar() {
         right: 0,
         zIndex: 50,
         transition: "background 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease",
-        background: scrolled ? "rgba(6,4,19,0.75)" : "transparent",
+        background: scrolled ? "rgb(var(--bg-rgb) / 0.75)" : "transparent",
         backdropFilter: scrolled ? "blur(16px)" : "none",
-        borderBottom: scrolled ? "1px solid rgba(255,255,255,0.08)" : "1px solid transparent",
+        borderBottom: scrolled ? "1px solid rgb(var(--ink) / 0.08)" : "1px solid transparent",
       }}
     >
       <div className="container nav-inner">

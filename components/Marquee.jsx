@@ -1,19 +1,19 @@
 const brands = [
-  "NovaBank",
-  "Structurix",
-  "CloudPeak",
-  "Meridian & Co",
-  "VertexLogix",
-  "Fieldstone",
-  "OrbitPay",
-  "HexaFrame",
+  "Hairsncares",
+  "iTECHNICK",
+  "Next.js",
+  "AI assistants",
+  "E-commerce",
+  "Booking flows",
+  "Framer Motion",
+  "Node & Express",
 ];
 
 export default function Marquee() {
   const row = [...brands, ...brands];
   return (
     <section className="marquee-section" aria-label="Companies we work with">
-      <p className="marquee-label">Trusted by ambitious brands worldwide</p>
+      <p className="marquee-label">Built for real businesses · Shipped to production</p>
       <div className="marquee">
         <div className="marquee-track">
           {row.map((b, i) => (

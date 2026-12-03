@@ -1,0 +1,225 @@
+/* Hero canvas */
+.hero-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.hero > *:not(.aurora):not(.hero-fx):not(.hero-halo):not(.grid-overlay):not(.particle) {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- Tech orbit ---------- */
+.stack-grid, .demo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 3rem;
+  align-items: center;
+}
+.stack-copy .section-title, .demo-copy .section-title { text-align: left; }
+.stack-points { list-style: none; margin-top: 1.6rem; display: grid; gap: 0.7rem; }
+.stack-points li { display: flex; align-items: center; gap: 0.6rem; color: var(--text); }
+.stack-points svg { color: var(--accent-2); flex: none; }
+
+.orbit-stage {
+  position: relative;
+  height: 640px;
+  display: grid;
+  place-items: center;
+  perspective: 1100px;
+}
+.orbit {
+  position: relative;
+  width: 600px;
+  height: 600px;
+  transform-style: preserve-3d;
+}
+.orbit-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: var(--grad);
+  box-shadow: 0 0 60px rgb(var(--a1) / 0.7), 0 0 120px rgb(var(--a2) / 0.35);
+}
+.orbit-core-ring {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  border: 1px solid rgb(var(--a2) / 0.6);
+  animation: core-pulse 2.6s ease-out infinite;
+}
+@keyframes core-pulse {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+.orbit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: calc(var(--r) * -1) 0 0 calc(var(--r) * -1);
+  border-radius: 50%;
+  border: 1px dashed rgb(var(--ink) / 0.16);
+  animation: orbit-spin var(--dur) linear infinite;
+  animation-direction: var(--dir);
+}
+.orbit-slot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--a)) translateX(var(--r));
+}
+.orbit-chip {
+  position: absolute;
+  white-space: nowrap;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  color: var(--text);
+  background: rgb(var(--bg-soft-rgb) / 0.9);
+  border: 1px solid rgb(var(--a1) / 0.5);
+  box-shadow: 0 0 22px -4px rgb(var(--a1) / 0.6);
+  animation: chip-counter var(--dur) linear infinite;
+}
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+@keyframes chip-counter {
+  from { transform: translate(-50%, -50%) rotate(calc(var(--a) * -1)); }
+  to { transform: translate(-50%, -50%) rotate(calc(var(--a) * -1 - 360deg)); }
+}
+.orbit-stage:hover .orbit-ring,
+.orbit-stage:hover .orbit-chip { animation-play-state: paused; }
+
+/* ---------- Terminal demo ---------- */
+.demo-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--border);
+}
+.demo-metrics strong {
+  display: block;
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.9rem;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.demo-metrics small { color: var(--muted); }
+.terminal { box-shadow: var(--shadow); }
+.terminal-body {
+  padding: 1.4rem;
+  min-height: 330px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.86rem;
+  line-height: 1.9;
+  background: rgb(6 4 19);
+}
+.t-line { white-space: pre-wrap; word-break: break-word; }
+.t-prompt { color: var(--accent); font-weight: 700; margin-right: 0.4rem; }
+.t-line.ok { color: var(--accent-2); }
+.t-line.hot { color: var(--accent-3); font-weight: 700; }
+.t-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  vertical-align: -0.15em;
+  margin-left: 2px;
+  background: var(--accent-2);
+  animation: blink 1s steps(1) infinite;
+}
+.t-bar {
+  display: inline-block;
+  width: 170px;
+  height: 8px;
+  vertical-align: middle;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.12);
+  overflow: hidden;
+  margin-right: 0.5rem;
+}
+.t-bar i { display: block; height: 100%; background: var(--grad); }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- Pricing ---------- */
+@property --ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6rem;
+  margin-top: 3.4rem;
+  align-items: stretch;
+}
+.plan {
+  position: relative;
+  height: 100%;
+  padding: 2.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border: 1px solid var(--border);
+  background: linear-gradient(160deg, rgb(var(--ink) / 0.06), rgb(var(--ink) / 0.02));
+}
+.plan h3 { font-size: 1.7rem; }
+.plan-for { color: var(--muted); }
+.plan-time {
+  padding: 0.9rem 1rem;
+  border-radius: calc(var(--radius) * 0.6);
+  background: rgb(var(--a1) / 0.1);
+  border: 1px solid rgb(var(--a1) / 0.25);
+}
+.plan-time small { display: block; color: var(--muted); font-size: 0.74rem; }
+.plan ul { list-style: none; display: grid; gap: 0.65rem; margin: 0.4rem 0 1.4rem; }
+.plan li { display: flex; gap: 0.6rem; align-items: center; font-size: 0.95rem; }
+.plan li svg { color: var(--accent-2); flex: none; }
+.plan .btn { margin-top: auto; width: 100%; justify-content: center; }
+.plan-cta { margin-top: auto; display: flex !important; }
+.plan-hot { transform: translateY(-10px); box-shadow: var(--shadow); }
+.plan-hot::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--ang), rgb(var(--a1)), rgb(var(--a2)), rgb(var(--a3)), rgb(var(--a1)));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: spin-ang 5s linear infinite;
+  pointer-events: none;
+}
+@keyframes spin-ang { to { --ang: 360deg; } }
+.plan-badge {
+  position: absolute;
+  top: -13px;
+  right: 1.6rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--grad-hot);
+}
+
+@media (max-width: 980px) {
+  .stack-grid, .demo-grid { grid-template-columns: 1fr; }
+  .plans { grid-template-columns: 1fr; }
+  .plan-hot { transform: none; }
+  .orbit-stage { transform: scale(0.58); height: 380px; margin: -90px 0; }
+}

@@ -19,7 +19,7 @@ export default function PageEffects() {
   const y = useSpring(rawY, { stiffness: 140, damping: 22, mass: 0.35 });
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
-  const glow = useMotionTemplate`radial-gradient(420px circle at ${x}px ${y}px, rgba(0, 212, 255, 0.14), rgba(124, 92, 255, 0.08) 35%, transparent 65%)`;
+  const glow = useMotionTemplate`radial-gradient(420px circle at ${x}px ${y}px, rgb(var(--a2) / 0.14), rgb(var(--a1) / 0.08) 35%, transparent 65%)`;
 
   useEffect(() => {
     if (reduce) return undefined;

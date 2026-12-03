@@ -10,8 +10,9 @@ const cols = [
     links: ["Corporate Sites", "E-commerce", "B2B & SaaS", "Motion", "Web Apps"],
   },
   {
-    title: "Resources",
-    links: ["Case Studies", "Blog", "FAQ", "Pricing", "Partnerships"],
+    title: "Live sites",
+    links: ["Hairsncares", "iTECHNICK"],
+    hrefs: ["https://www.hairsncares.com/", "https://nick-mu.vercel.app/"],
   },
 ];
 
@@ -49,7 +50,7 @@ export default function Footer() {
               <ul>
                 {c.links.map((l) => (
                   <li key={l}>
-                    <a href="#top">{l}</a>
+                    <a href={c.hrefs ? c.hrefs[c.links.indexOf(l)] : "#top"} {...(c.hrefs ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{l}</a>
                   </li>
                 ))}
               </ul>

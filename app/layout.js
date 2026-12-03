@@ -1,6 +1,11 @@
 import "./globals.css";
 import "./components.css";
-import { Inter, Space_Grotesk } from "next/font/google";
+import "./themes.css";
+import "./showcase.css";
+import "./sections.css";
+import { Inter, Space_Grotesk, JetBrains_Mono, Syne } from "next/font/google";
+import ThemeProvider from "@/components/ThemeProvider";
+import { DEFAULT_THEME, THEME_IDS } from "@/lib/themes";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const spaceGrotesk = Space_Grotesk({
@@ -8,8 +13,14 @@ const spaceGrotesk = Space_Grotesk({
   variable: "--font-grotesk",
 });
 
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
+const syne = Syne({ subsets: ["latin"], variable: "--font-syne", weight: ["600", "700", "800"] });
+
+// Runs before first paint so there is no theme flash. Priority: ?theme= > saved choice > default.
+const themeScript = `(function(){try{var ids=${JSON.stringify(THEME_IDS)};var d=document.documentElement;var q=new URLSearchParams(location.search).get('theme');var t=(q&&ids.indexOf(q)>-1)?q:localStorage.getItem('ws-theme');if(t&&ids.indexOf(t)>-1)d.dataset.theme=t;var fx=localStorage.getItem('ws-fx');if(fx)d.dataset.fx=fx;var c=localStorage.getItem('ws-cursor');if(c)d.dataset.cursor=c;var g=localStorage.getItem('ws-grain');if(g)d.dataset.grain=g;}catch(e){}})();`;
+
 export const metadata = {
-  title: "Webscape Studio — Design & Development for Brands That Stand Out",
+  title: "Webscape — Custom Software, AI & Web Products",
   description:
     "Webscape is a design and development studio that creates high-end websites for businesses of every kind — corporate, e-commerce, B2B, SaaS, and more.",
   openGraph: {
@@ -22,8 +33,18 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
-      <body>{children}</body>
+    <html
+      lang="en"
+      data-theme={DEFAULT_THEME}
+      suppressHydrationWarning
+      className={`${inter.variable} ${spaceGrotesk.variable} ${mono.variable} ${syne.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   );
 }

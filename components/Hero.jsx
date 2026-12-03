@@ -4,8 +4,11 @@ import { useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Icon } from "./Icons";
 import { EASE } from "./Reveal";
+import Magnetic from "./Magnetic";
+import FxCanvas from "./FxCanvas";
+import { useTheme } from "./ThemeProvider";
 
-const headline = ["Websites", "that", "help", "brands", "stand", "out."];
+const headline = ["Software", "that", "ships", "fast", "&", "scales."];
 
 const particles = [
   { top: "18%", left: "12%", delay: 0, size: 6 },
@@ -17,6 +20,7 @@ const particles = [
 ];
 
 export default function Hero() {
+  const { theme, fx } = useTheme();
   const ref = useRef(null);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -50,6 +54,7 @@ export default function Hero() {
       }}
     >
       <div className="aurora" />
+      <FxCanvas key={theme + fx} themeId={theme} level={fx} className="hero-fx" />
       <div className="hero-halo" />
       <div className="grid-overlay" />
 
@@ -106,9 +111,9 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 1.8, ease: EASE }}
           className="hero-sub"
         >
-          We design and build high-end websites for businesses of every kind —
-          corporate, e-commerce, B2B, SaaS, and more. Strategy, cinematic
-          motion, and clean engineering under one roof.
+          Custom software, AI products, SaaS platforms and high-converting web apps for ambitious brands.
+          Strategy, cinematic motion and clean engineering under one roof —
+          live proof below.
         </motion.p>
 
         <motion.div
@@ -117,12 +122,16 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 2, ease: EASE }}
           className="hero-cta"
         >
-          <a href="#contact" className="btn btn-primary">
-            Start a project <Icon name="arrow" size={16} />
-          </a>
-          <a href="#work" className="btn btn-ghost">
-            <Icon name="play" size={16} /> View our work
-          </a>
+          <Magnetic>
+            <a href="#contact" className="btn btn-primary">
+              Start a project <Icon name="arrow" size={16} />
+            </a>
+          </Magnetic>
+          <Magnetic>
+            <a href="#work" className="btn btn-ghost">
+              <Icon name="play" size={16} /> See live sites
+            </a>
+          </Magnetic>
         </motion.div>
 
         <motion.div
@@ -219,7 +228,7 @@ export default function Hero() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 3.1, type: "spring", stiffness: 200, damping: 14 }}
             >
-              <span className="badge-icon" style={{ background: "rgba(0,212,255,0.15)", color: "var(--accent-2)" }}>
+              <span className="badge-icon" style={{ background: "rgb(var(--a2) / 0.15)", color: "var(--accent-2)" }}>
                 <Icon name="chart" size={16} />
               </span>
               <div>
@@ -234,7 +243,7 @@ export default function Hero() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 3.4, type: "spring", stiffness: 200, damping: 14 }}
             >
-              <span className="badge-icon" style={{ background: "rgba(255,95,176,0.15)", color: "var(--accent-3)" }}>
+              <span className="badge-icon" style={{ background: "rgb(var(--a3) / 0.15)", color: "var(--accent-3)" }}>
                 <Icon name="bolt" size={16} />
               </span>
               <div>
