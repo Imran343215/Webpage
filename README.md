@@ -27,8 +27,24 @@ npm start
 
 ## Themes & admin (v2)
 
-- `/admin` — static login (see `app/admin/page.js`), live theme gallery, device preview and effect toggles.
+- `/admin` — server-authenticated login, live theme gallery, device preview and effect toggles.
 - 6 themes in `app/themes.css` + `lib/themes.js`: nexus, terminal, aurora, solar, ivory, synth.
 - Each theme has its own canvas hero animation in `lib/fx.js`.
-- Preview any theme with `/?theme=<id>`. Default for all visitors: `NEXT_PUBLIC_DEFAULT_THEME=<id>`.
+- Preview any theme with `/?theme=<id>`.
+- The selected site theme is saved in MongoDB database `webscape`, collection `site_settings`, and shared across visitors and devices.
+
+### MongoDB and admin setup
+
+Set these server-side environment variables in `.env.local` for development and in your hosting provider for deployment:
+
+```env
+MONGODB_URI=<Atlas driver connection string>
+ADMIN_USERNAME=<your-admin-username>
+ADMIN_PASSWORD=<a-strong-unique-password>
+ADMIN_SESSION_SECRET=<at-least-32-random-characters>
+```
+
+The database and settings document are created when a theme is first applied. The MongoDB user needs read/write access, and the cluster must allow connections from your app host. The provided MongoDB URI connects to an existing Atlas cluster; it does not provision a separate Atlas project.
+
+If Node reports `querySrv ECONNREFUSED`, use the cluster's standard seed-list connection string (`mongodb://...`) from Atlas instead of an SRV URI (`mongodb+srv://...`). Keep `.env.local` private and configure the same values in the deployed app. The admin credentials previously shown in the demo login should be replaced before deployment.
 - New sections: Tech orbit, animated terminal demo, Pricing.

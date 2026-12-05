@@ -8,29 +8,34 @@ import { STORAGE, useTheme } from "@/components/ThemeProvider";
 import { THEMES, DEFAULT_THEME } from "@/lib/themes";
 import { Icon } from "@/components/Icons";
 
-// NOTE: this is a client-side, static login for convenience only.
-// Anyone who inspects the JS bundle can read these values — don't rely on it to protect real data.
-const ADMIN_USER = "imran";
-const ADMIN_PASS = "imran123";
-const SESSION_KEY = "ws-admin";
-
 const DEVICES = { desktop: 1440, tablet: 820, mobile: 390 };
 
 /* ------------------------------ Login ------------------------------ */
 function Login({ onSuccess }) {
   const [user, setUser] = useState("");
   const [pass, setPass] = useState("");
-  const [err, setErr] = useState(false);
+  const [err, setErr] = useState("");
   const [show, setShow] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    if (user.trim() === ADMIN_USER && pass === ADMIN_PASS) {
-      sessionStorage.setItem(SESSION_KEY, "1");
+    setSubmitting(true);
+    setErr("");
+    try {
+      const response = await fetch("/api/admin/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username: user.trim(), password: pass }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Sign-in failed.");
       onSuccess();
-    } else {
-      setErr(true);
-      setTimeout(() => setErr(false), 600);
+    } catch (error) {
+      setErr(error.message || "Unable to sign in.");
+      setTimeout(() => setErr(""), 3000);
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -65,9 +70,9 @@ function Login({ onSuccess }) {
             <button type="button" onClick={() => setShow((v) => !v)}>{show ? "Hide" : "Show"}</button>
           </div>
         </label>
-        {err && <div className="login-err">Incorrect username or password.</div>}
-        <button className="btn btn-primary login-btn" type="submit">
-          Sign in <Icon name="arrow" size={16} />
+        {err && <div className="login-err">{err}</div>}
+        <button className="btn btn-primary login-btn" type="submit" disabled={submitting}>
+          {submitting ? "Signing in..." : "Sign in"} <Icon name="arrow" size={16} />
         </button>
         <a href="/" className="login-back">← Back to website</a>
       </motion.form>
@@ -76,7 +81,7 @@ function Login({ onSuccess }) {
 }
 
 /* --------------------------- Theme card ---------------------------- */
-function ThemeCard({ t, selected, active, onSelect, onApply }) {
+function ThemeCard({ t, selected, active, saving, onSelect, onApply }) {
   return (
     <motion.article
       layout
@@ -104,8 +109,8 @@ function ThemeCard({ t, selected, active, onSelect, onApply }) {
           <button className="a-btn" onClick={(e) => { e.stopPropagation(); onSelect(); }}>
             {selected ? "Previewing" : "Preview"}
           </button>
-          <button className="a-btn a-btn-primary" onClick={(e) => { e.stopPropagation(); onApply(); }} disabled={active}>
-            {active ? "Applied" : "Apply to site"}
+          <button className="a-btn a-btn-primary" onClick={(e) => { e.stopPropagation(); onApply(); }} disabled={active || saving}>
+            {saving ? "Saving..." : active ? "Applied" : "Apply to site"}
           </button>
         </div>
       </div>
@@ -141,7 +146,7 @@ function Preview({ themeId, device, reloadKey }) {
 
 /* ---------------------------- Dashboard ---------------------------- */
 function Dashboard({ onLogout }) {
-  const { theme: active, setTheme, fx, setFx } = useTheme();
+  const { theme: active, setTheme, fx, setFx, themeError } = useTheme();
   const [selected, setSelected] = useState(active || DEFAULT_THEME);
   const [device, setDevice] = useState("desktop");
   const [reloadKey, setReloadKey] = useState(0);
@@ -149,9 +154,9 @@ function Dashboard({ onLogout }) {
   const [grain, setGrainState] = useState("on");
   const [toast, setToast] = useState("");
   const [origin, setOrigin] = useState("");
+  const [savingTheme, setSavingTheme] = useState(false);
 
   useEffect(() => {
-    setSelected(document.documentElement.dataset.theme || DEFAULT_THEME);
     setOrigin(location.origin);
     try {
       setCursorState(localStorage.getItem(STORAGE.cursor) || "on");
@@ -159,15 +164,34 @@ function Dashboard({ onLogout }) {
     } catch {}
   }, []);
 
+  useEffect(() => {
+    setSelected(active || DEFAULT_THEME);
+  }, [active]);
+
   const say = useCallback((m) => {
     setToast(m);
     setTimeout(() => setToast(""), 2200);
   }, []);
 
-  const apply = (id) => {
-    setTheme(id);
-    setReloadKey((k) => k + 1);
-    say(`“${THEMES.find((t) => t.id === id).name}” is now live on your site`);
+  const apply = async (id) => {
+    if (savingTheme) return;
+    setSavingTheme(true);
+    try {
+      const response = await fetch("/api/site-settings/theme", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ theme: id }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Unable to save the theme.");
+      setTheme(result.theme);
+      setReloadKey((k) => k + 1);
+      say(`“${THEMES.find((t) => t.id === result.theme).name}” is now live for everyone`);
+    } catch (error) {
+      say(error.message || "Unable to save the theme.");
+    } finally {
+      setSavingTheme(false);
+    }
   };
   const setFlag = (key, val, setter) => {
     try { localStorage.setItem(STORAGE[key], val); } catch {}
@@ -191,7 +215,7 @@ function Dashboard({ onLogout }) {
         </div>
         <div className="admin-top-actions">
           <a className="a-btn" href="/" target="_blank" rel="noopener noreferrer">View site ↗</a>
-          <button className="a-btn" onClick={() => { sessionStorage.removeItem(SESSION_KEY); onLogout(); }}>Log out</button>
+          <button className="a-btn" onClick={onLogout}>Log out</button>
         </div>
       </header>
 
@@ -208,6 +232,7 @@ function Dashboard({ onLogout }) {
                 t={t}
                 selected={selected === t.id}
                 active={active === t.id}
+                saving={savingTheme}
                 onSelect={() => setSelected(t.id)}
                 onApply={() => apply(t.id)}
               />
@@ -230,8 +255,8 @@ function Dashboard({ onLogout }) {
             </div>
             <Preview themeId={selected} device={device} reloadKey={reloadKey} />
             <div className="panel-actions">
-              <button className="a-btn a-btn-primary" onClick={() => apply(selected)} disabled={active === selected}>
-                {active === selected ? "Currently applied" : `Apply “${sel.name}”`}
+              <button className="a-btn a-btn-primary" onClick={() => apply(selected)} disabled={active === selected || savingTheme}>
+                {savingTheme ? "Saving..." : active === selected ? "Currently applied" : `Apply “${sel.name}”`}
               </button>
               <button className="a-btn" onClick={() => copy(`${origin}/?theme=${selected}`, "Preview link copied")}>Copy preview link</button>
               <a className="a-btn" href={`/?theme=${selected}`} target="_blank" rel="noopener noreferrer">Open full screen ↗</a>
@@ -259,21 +284,22 @@ function Dashboard({ onLogout }) {
           </div>
 
           <div className="panel">
-            <div className="panel-head"><div><small>Publishing</small><h2>Make it the default for everyone</h2></div></div>
+            <div className="panel-head"><div><small>Publishing</small><h2>Shared site theme</h2></div></div>
             <p className="hint">
-              &ldquo;Apply&rdquo; saves your choice in <b>this browser</b>. To make a theme the default for
-              <b> all visitors</b>, set this environment variable (in <code>.env.local</code> or on Vercel) and redeploy:
+              Applying a theme saves it in the shared MongoDB database for every visitor and device.
+              Open site pages sync the active theme when loaded, when focused, and every 30 seconds.
             </p>
-            <div className="code">
-              <code>NEXT_PUBLIC_DEFAULT_THEME={selected}</code>
-              <button className="a-btn" onClick={() => copy(`NEXT_PUBLIC_DEFAULT_THEME=${selected}`, "Copied")}>Copy</button>
-            </div>
+            {themeError && (
+              <p className="login-err" role="alert">
+                The shared theme could not be loaded. Check that MongoDB is configured and reachable.
+              </p>
+            )}
           </div>
         </aside>
       </main>
 
       <footer className="admin-foot">
-        Demo login is client-side only — add real server auth before storing anything sensitive here.
+        Theme updates require a server-authenticated admin session.
       </footer>
 
       <AnimatePresence>
@@ -290,8 +316,21 @@ function Dashboard({ onLogout }) {
 export default function AdminPage() {
   const [authed, setAuthed] = useState(null);
   useEffect(() => {
-    setAuthed(sessionStorage.getItem(SESSION_KEY) === "1");
+    fetch("/api/admin/session", { cache: "no-store" })
+      .then((response) => response.json())
+      .then((result) => setAuthed(result.authenticated === true))
+      .catch(() => setAuthed(false));
   }, []);
   if (authed === null) return <div className="admin-boot" data-theme="nexus" />;
-  return authed ? <Dashboard onLogout={() => setAuthed(false)} /> : <Login onSuccess={() => setAuthed(true)} />;
+  return authed ? (
+    <Dashboard onLogout={async () => {
+      try {
+        await fetch("/api/admin/session", { method: "DELETE" });
+      } finally {
+        setAuthed(false);
+      }
+    }} />
+  ) : (
+    <Login onSuccess={() => setAuthed(true)} />
+  );
 }

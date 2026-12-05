@@ -3,7 +3,13 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { DEFAULT_THEME, isTheme } from "@/lib/themes";
 
-const Ctx = createContext({ theme: DEFAULT_THEME, setTheme: () => {}, fx: "full", setFx: () => {} });
+const Ctx = createContext({
+  theme: DEFAULT_THEME,
+  setTheme: () => {},
+  fx: "full",
+  setFx: () => {},
+  themeError: false,
+});
 export const useTheme = () => useContext(Ctx);
 
 export const STORAGE = { theme: "ws-theme", fx: "ws-fx", cursor: "ws-cursor", grain: "ws-grain" };
@@ -11,27 +17,51 @@ export const STORAGE = { theme: "ws-theme", fx: "ws-fx", cursor: "ws-cursor", gr
 export default function ThemeProvider({ children }) {
   const [theme, setThemeState] = useState(DEFAULT_THEME);
   const [fx, setFxState] = useState("full");
+  const [themeError, setThemeError] = useState(false);
 
-  // Pick up whatever the pre-paint script in layout.js already applied.
   useEffect(() => {
     const d = document.documentElement.dataset;
-    if (d.theme && isTheme(d.theme)) setThemeState(d.theme);
     if (d.fx) setFxState(d.fx);
-    const onStorage = (e) => {
-      if (e.key === STORAGE.theme && isTheme(e.newValue)) {
-        document.documentElement.dataset.theme = e.newValue;
-        setThemeState(e.newValue);
+
+    const previewTheme = new URLSearchParams(location.search).get("theme");
+    if (isTheme(previewTheme)) {
+      document.documentElement.dataset.theme = previewTheme;
+      setThemeState(previewTheme);
+      return;
+    }
+
+    let active = true;
+    const refreshTheme = async () => {
+      try {
+        const response = await fetch("/api/site-settings/theme", { cache: "no-store" });
+        if (!response.ok) throw new Error("Theme service returned an error.");
+        const data = await response.json();
+        if (active && isTheme(data.theme)) {
+          document.documentElement.dataset.theme = data.theme;
+          setThemeState(data.theme);
+          setThemeError(false);
+        }
+      } catch {
+        if (active) setThemeError(true);
       }
     };
-    window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
+
+    refreshTheme();
+    const interval = window.setInterval(refreshTheme, 30000);
+    window.addEventListener("focus", refreshTheme);
+
+    return () => {
+      active = false;
+      window.clearInterval(interval);
+      window.removeEventListener("focus", refreshTheme);
+    };
   }, []);
 
   const setTheme = useCallback((id) => {
     if (!isTheme(id)) return;
     document.documentElement.dataset.theme = id;
-    try { localStorage.setItem(STORAGE.theme, id); } catch {}
     setThemeState(id);
+    setThemeError(false);
   }, []);
 
   const setFx = useCallback((level) => {
@@ -40,5 +70,5 @@ export default function ThemeProvider({ children }) {
     setFxState(level);
   }, []);
 
-  return <Ctx.Provider value={{ theme, setTheme, fx, setFx }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ theme, setTheme, fx, setFx, themeError }}>{children}</Ctx.Provider>;
 }
