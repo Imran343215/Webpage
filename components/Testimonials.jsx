@@ -2,6 +2,7 @@
 
 import { Reveal, Stagger, StaggerItem } from "./Reveal";
 import { Icon } from "./Icons";
+import { motion, useReducedMotion } from "framer-motion";
 
 const testimonials = [
   {
@@ -31,6 +32,8 @@ const testimonials = [
 ];
 
 export default function Testimonials() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section id="testimonials" className="section">
       <div className="container">
@@ -51,7 +54,11 @@ export default function Testimonials() {
         <Stagger className="testi-grid" gap={0.15}>
           {testimonials.map((t) => (
             <StaggerItem key={t.name}>
-              <figure className="card testi-card">
+              <motion.figure
+                className="card testi-card"
+                whileHover={reduceMotion ? undefined : { y: -7, scale: 1.015 }}
+                transition={{ type: "spring", stiffness: 280, damping: 22 }}
+              >
                 <div className="testi-quote">
                   <Icon name="quote" size={34} />
                 </div>
@@ -70,7 +77,7 @@ export default function Testimonials() {
                     <small>{t.role}</small>
                   </div>
                 </figcaption>
-              </figure>
+              </motion.figure>
             </StaggerItem>
           ))}
         </Stagger>

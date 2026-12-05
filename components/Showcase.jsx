@@ -223,11 +223,11 @@ export default function Showcase() {
             <Icon name="layers" size={14} /> Our work
           </span>
           <h2 className="section-title">
-            Sites we&apos;ve built, <span className="gradient-text">live right now</span>
+              Selected <span className="gradient-text">case studies</span>
           </h2>
           <p className="section-sub">
-            Real businesses, real customers. Hover to tilt the previews, click to open the live
-            websites.
+              Explore the strategy, design and engineering behind work built for real businesses.
+              Hover to tilt a preview or open the live site.
           </p>
         </Reveal>
 

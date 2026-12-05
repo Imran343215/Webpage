@@ -2,6 +2,8 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
 import Stats from "@/components/Stats";
+import Services from "@/components/Services";
+import Industries from "@/components/Industries";
 import Showcase from "@/components/Showcase";
 import Pillars from "@/components/Pillars";
 import TextReveal from "@/components/TextReveal";
@@ -9,6 +11,7 @@ import PageEffects from "@/components/PageEffects";
 import WhyUs from "@/components/WhyUs";
 import Process from "@/components/Process";
 import About from "@/components/About";
+import StudioTeam from "@/components/StudioTeam";
 import Testimonials from "@/components/Testimonials";
 import FAQ from "@/components/FAQ";
 import CTA from "@/components/CTA";
@@ -27,13 +30,16 @@ export default function Home() {
         <Marquee />
         <TextReveal />
         <Pillars />
+        <Services />
         <Stats />
+        <Industries />
         <TechOrbit />
         <CodeDemo />
         <Showcase />
         <WhyUs />
         <Process />
         <About />
+        <StudioTeam />
         <Pricing />
         <Testimonials />
         <FAQ />

@@ -223,7 +223,7 @@ function Dashboard({ onLogout }) {
         <section className="admin-left">
           <div className="admin-title">
             <h1>Design themes</h1>
-            <p>Six complete designs — palette, typography, card style and a unique interactive hero animation. Preview any of them live on the right, then apply.</p>
+            <p>{THEMES.length} complete design systems — each with its own palette, typography and hero animation. Preview any of them live, then apply it for every visitor.</p>
           </div>
           <div className="tgrid">
             {THEMES.map((t) => (

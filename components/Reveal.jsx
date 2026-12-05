@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -11,13 +11,15 @@ export function Reveal({
   className = "",
   once = true,
 }) {
+  const reduceMotion = useReducedMotion();
+
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={reduceMotion ? false : { opacity: 0, y, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once, margin: "-80px" }}
-      transition={{ duration: 0.8, delay, ease: EASE }}
+      transition={{ duration: reduceMotion ? 0 : 0.9, delay: reduceMotion ? 0 : delay, ease: EASE }}
     >
       {children}
     </motion.div>
@@ -30,10 +32,12 @@ export function Stagger({
   delay = 0,
   gap = 0.12,
 }) {
+  const reduceMotion = useReducedMotion();
+
   return (
     <motion.div
       className={className}
-      initial="hidden"
+      initial={reduceMotion ? "show" : "hidden"}
       whileInView="show"
       viewport={{ once: true, margin: "-80px" }}
       variants={{
@@ -51,8 +55,8 @@ export function StaggerItem({ children, className = "" }) {
     <motion.div
       className={className}
       variants={{
-        hidden: { opacity: 0, y: 40 },
-        show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
+        hidden: { opacity: 0, y: 40, scale: 0.985 },
+        show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.75, ease: EASE } },
       }}
     >
       {children}

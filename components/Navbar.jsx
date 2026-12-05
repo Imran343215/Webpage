@@ -8,6 +8,8 @@ import { EASE } from "./Reveal";
 const links = [
   { label: "Services", href: "#services" },
   { label: "Work", href: "#work" },
+  { label: "Industries", href: "#industries" },
+  { label: "Team", href: "#team" },
   { label: "Stack", href: "#stack" },
   { label: "Pricing", href: "#pricing" },
   { label: "FAQ", href: "#faq" },

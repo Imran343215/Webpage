@@ -28,8 +28,8 @@ npm start
 ## Themes & admin (v2)
 
 - `/admin` — server-authenticated login, live theme gallery, device preview and effect toggles.
-- 6 themes in `app/themes.css` + `lib/themes.js`: nexus, terminal, aurora, solar, ivory, synth.
-- Each theme has its own canvas hero animation in `lib/fx.js`.
+- 11 themes in `app/themes.css` + `lib/themes.js`: nexus, terminal, aurora, solar, ivory, synth, obsidian, glacier, verdant, coral, cobalt.
+- Theme-matched, interactive canvas hero effects are managed in `lib/fx.js`.
 - Preview any theme with `/?theme=<id>`.
 - The selected site theme is saved in MongoDB database `webscape`, collection `site_settings`, and shared across visitors and devices.
 
@@ -47,4 +47,5 @@ ADMIN_SESSION_SECRET=<at-least-32-random-characters>
 The database and settings document are created when a theme is first applied. The MongoDB user needs read/write access, and the cluster must allow connections from your app host. The provided MongoDB URI connects to an existing Atlas cluster; it does not provision a separate Atlas project.
 
 If Node reports `querySrv ECONNREFUSED`, use the cluster's standard seed-list connection string (`mongodb://...`) from Atlas instead of an SRV URI (`mongodb+srv://...`). Keep `.env.local` private and configure the same values in the deployed app. The admin credentials previously shown in the demo login should be replaced before deployment.
-- New sections: Tech orbit, animated terminal demo, Pricing.
+- Added sections: Services, industries served and the studio team, alongside the existing case studies, testimonials and contact CTA.
+- Motion includes scroll reveals, staggered cards, hover lift, theme-reactive hero canvases and the existing pinned/scroll-scrubbed storytelling.
