@@ -14,10 +14,11 @@ export const useTheme = () => useContext(Ctx);
 
 export const STORAGE = { theme: "ws-theme", fx: "ws-fx", cursor: "ws-cursor", grain: "ws-grain" };
 
-export default function ThemeProvider({ children }) {
-  const [theme, setThemeState] = useState(DEFAULT_THEME);
+export default function ThemeProvider({ children, initialTheme, initialThemeError = false }) {
+  const startingTheme = isTheme(initialTheme) ? initialTheme : DEFAULT_THEME;
+  const [theme, setThemeState] = useState(startingTheme);
   const [fx, setFxState] = useState("full");
-  const [themeError, setThemeError] = useState(false);
+  const [themeError, setThemeError] = useState(initialThemeError);
 
   useEffect(() => {
     const d = document.documentElement.dataset;
@@ -30,6 +31,7 @@ export default function ThemeProvider({ children }) {
       return;
     }
 
+    document.documentElement.dataset.theme = startingTheme;
     let active = true;
     const refreshTheme = async () => {
       try {
@@ -46,7 +48,6 @@ export default function ThemeProvider({ children }) {
       }
     };
 
-    refreshTheme();
     const interval = window.setInterval(refreshTheme, 30000);
     window.addEventListener("focus", refreshTheme);
 
@@ -55,7 +56,7 @@ export default function ThemeProvider({ children }) {
       window.clearInterval(interval);
       window.removeEventListener("focus", refreshTheme);
     };
-  }, []);
+  }, [startingTheme]);
 
   const setTheme = useCallback((id) => {
     if (!isTheme(id)) return;

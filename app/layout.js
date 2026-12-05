@@ -6,6 +6,7 @@ import "./sections.css";
 import { Inter, Space_Grotesk, JetBrains_Mono, Syne } from "next/font/google";
 import ThemeProvider from "@/components/ThemeProvider";
 import { DEFAULT_THEME, THEME_IDS } from "@/lib/themes";
+import { getSharedTheme } from "@/lib/site-settings";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const spaceGrotesk = Space_Grotesk({
@@ -16,7 +17,7 @@ const spaceGrotesk = Space_Grotesk({
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 const syne = Syne({ subsets: ["latin"], variable: "--font-syne", weight: ["600", "700", "800"] });
 
-// Apply explicit preview links before paint; the shared default loads from the server after hydration.
+// Apply explicit preview links before paint; the shared theme is rendered by the server.
 const themeScript = `(function(){try{var ids=${JSON.stringify(THEME_IDS)};var d=document.documentElement;var q=new URLSearchParams(location.search).get('theme');if(q&&ids.indexOf(q)>-1)d.dataset.theme=q;var fx=localStorage.getItem('ws-fx');if(fx)d.dataset.fx=fx;var c=localStorage.getItem('ws-cursor');if(c)d.dataset.cursor=c;var g=localStorage.getItem('ws-grain');if(g)d.dataset.grain=g;}catch(e){}})();`;
 
 export const metadata = {
@@ -31,11 +32,22 @@ export const metadata = {
   },
 };
 
-export default function RootLayout({ children }) {
+export const dynamic = "force-dynamic";
+
+export default async function RootLayout({ children }) {
+  let initialTheme = DEFAULT_THEME;
+  let initialThemeError = false;
+  try {
+    initialTheme = await getSharedTheme();
+  } catch (error) {
+    initialThemeError = true;
+    console.error("Unable to load the shared theme for server rendering:", error);
+  }
+
   return (
     <html
       lang="en"
-      data-theme={DEFAULT_THEME}
+      data-theme={initialTheme}
       suppressHydrationWarning
       className={`${inter.variable} ${spaceGrotesk.variable} ${mono.variable} ${syne.variable}`}
     >
@@ -43,7 +55,9 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider initialTheme={initialTheme} initialThemeError={initialThemeError}>
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );
