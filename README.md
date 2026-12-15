@@ -22,7 +22,7 @@ npm start
 
 - Scroll-scrubbed statement, pinned horizontal "Pillars" section, magnetic buttons, cursor glow, scroll progress bar and film grain.
 - New **Our Work** showcase with 3D-tilt previews and live links to
-  [hairsncares.com](https://www.hairsncares.com/) and [nick-mu.vercel.app](https://nick-mu.vercel.app/).
+  mybeautyworld.co.uk, pavilionbarbers.co.uk, thefragranceshop.co.uk, barakatfood.co.uk and efmedispa.com.
 - New files: `components/{Showcase,Pillars,TextReveal,Magnetic}.jsx`, `app/showcase.css`.
 
 ## Themes & admin (v2)
@@ -56,3 +56,9 @@ If Node reports `querySrv ECONNREFUSED`, use the cluster's standard seed-list co
 - Set your real phone, email, WhatsApp and address in `.env.local` (see `.env.example`) or `lib/site.js`.
 - `tel:` opens the dialer, `mailto:` opens the mail app, `wa.me` opens WhatsApp (app on phones, WhatsApp Web/Desktop on computers).
 - Chatbot: `components/Chatbot.jsx` (rule-based; edit `answer()` for your own replies).
+
+## Live sites tab
+
+- `/work`: index of all projects with category filter. `/work/[slug]`: detail page per project.
+- Each detail page has a hero, stats, a section-by-section walkthrough with a sticky page map, key page links, features and an opt-in live preview (iframe; some sites block embedding).
+- All project data lives in `lib/projects.js`. Add a project there (plus a `mock` palette) and its pages appear automatically.

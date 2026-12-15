@@ -1,5 +1,6 @@
 import { Icon } from "./Icons";
 import { CONTACT, telHref, mailHref, waHref } from "@/lib/site";
+import { EmailLink } from "./EmailProvider";
 
 const cols = [
   {
@@ -14,8 +15,9 @@ const cols = [
   },
   {
     title: "Live sites",
-    links: ["Hairsncares", "iTECHNICK"],
-    hrefs: ["https://www.hairsncares.com/", "https://nick-mu.vercel.app/"],
+    internal: true,
+    links: ["MyBeautyWorld", "Pavilion Barbers", "The Fragrance Shop", "Barakat Food", "EF Medispa"],
+    hrefs: ["/work/mybeautyworld", "/work/pavilion", "/work/tfs", "/work/barakat", "/work/efmedispa"],
   },
 ];
 
@@ -61,7 +63,11 @@ export default function Footer() {
               <ul>
                 {c.links.map((l) => (
                   <li key={l}>
+                    {c.hrefs && c.hrefs[c.links.indexOf(l)]?.startsWith("mailto:") ? (
+                      <EmailLink subject="Website enquiry">{l}</EmailLink>
+                    ) : (
                     <a href={c.hrefs ? c.hrefs[c.links.indexOf(l)] : "#top"} {...(c.hrefs && !c.internal && !c.externalLast ? { target: "_blank", rel: "noopener noreferrer" } : {})} {...(c.externalLast && l === "WhatsApp us" ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{l}</a>
+                    )}
                   </li>
                 ))}
               </ul>

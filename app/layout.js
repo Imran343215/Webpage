@@ -5,8 +5,10 @@ import "./showcase.css";
 import "./sections.css";
 import "./chatbot.css";
 import "./contact.css";
+import "./work.css";
 import { Inter, Space_Grotesk, JetBrains_Mono, Syne } from "next/font/google";
 import ThemeProvider from "@/components/ThemeProvider";
+import EmailProvider from "@/components/EmailProvider";
 import { DEFAULT_THEME, THEME_IDS } from "@/lib/themes";
 import { getSharedTheme } from "@/lib/site-settings";
 
@@ -58,7 +60,7 @@ export default async function RootLayout({ children }) {
       </head>
       <body>
         <ThemeProvider initialTheme={initialTheme} initialThemeError={initialThemeError}>
-          {children}
+          <EmailProvider>{children}</EmailProvider>
         </ThemeProvider>
       </body>
     </html>

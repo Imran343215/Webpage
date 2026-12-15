@@ -1,134 +1,19 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Reveal } from "./Reveal";
+import { useRef, useState } from "react";
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { Reveal, EASE } from "./Reveal";
 import { Icon } from "./Icons";
+import Link from "next/link";
+import SiteMock from "./SiteMock";
+import { SITES } from "@/lib/projects";
 
-const sites = [
-  {
-    id: "hairsncares",
-    name: "Hairsncares",
-    url: "https://www.hairsncares.com/",
-    host: "hairsncares.com",
-    cat: "E-commerce · HealthTech · AI",
-    tagline: "India's first AI-powered hair loss clinic",
-    blurb:
-      "A full storefront plus a clinical layer: free AI hair assessment, a virtual dermatologist chat, pharma marketplace, kits, progress tracking and checkout.",
-    stats: [
-      ["500+", "products"],
-      ["2.4L", "hair journeys"],
-      ["4.8★", "user rating"],
-    ],
-    tags: ["Storefront", "AI consultant", "Pharma marketplace", "Checkout"],
-  },
-  {
-    id: "itechnick",
-    name: "iTECHNICK LTD",
-    url: "https://nick-mu.vercel.app/",
-    host: "nick-mu.vercel.app",
-    cat: "Booking · Store · Tracking",
-    tagline: "Kilburn's trusted repair desk, online",
-    blurb:
-      "Repair catalogue loaded live from a database, online booking, a phone store, sell-your-phone flow and tracking IDs so customers can follow every repair.",
-    stats: [
-      ["12,000+", "devices repaired"],
-      ["24hr", "avg. turnaround"],
-      ["90-day", "warranty"],
-    ],
-    tags: ["Repair booking", "Phone store", "Order tracking", "Live data"],
-  },
-];
 
-function HairMock() {
-  return (
-    <div className="mk mk-hair">
-      <div className="mk-nav">
-        <b>Hairsncares</b>
-        <span />
-        <span />
-        <span />
-        <i>Take Free Hair Test</i>
-      </div>
-      <div className="mk-hair-body">
-        <div>
-          <small>AI · Dermatologist-backed</small>
-          <h5>
-            India&apos;s First <em>AI-Powered</em> Hair Loss Clinic
-          </h5>
-          <div className="mk-pills">
-            <span>500+ brands</span>
-            <span>18 pharma</span>
-            <span>Dr. Amit online</span>
-          </div>
-        </div>
-        <div className="mk-chat">
-          <div className="mk-chat-head">
-            <i />
-            Dr. Amit · Online
-          </div>
-          <p>Hi! Tell me your main concern and I&apos;ll recommend the perfect solution.</p>
-          <div className="mk-chat-chips">
-            <span>Hair fall</span>
-            <span>Dandruff</span>
-            <span>Growth</span>
-          </div>
-        </div>
-      </div>
-      <div className="mk-products">
-        {["₹349", "₹279", "₹1,395", "₹269"].map((p, i) => (
-          <div key={i} className="mk-product">
-            <span className="mk-bottle" style={{ "--h": 150 + i * 40 }} />
-            <small>{p}</small>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
 
-function NickMock() {
-  return (
-    <div className="mk mk-nick">
-      <div className="mk-nav">
-        <b>iTECHNICK</b>
-        <span />
-        <span />
-        <span />
-        <i>Book a Repair</i>
-      </div>
-      <div className="mk-nick-body">
-        <small>● Kilburn&apos;s trusted repair desk</small>
-        <h5>Your device deserves a second life.</h5>
-        <div className="mk-nick-stats">
-          <div>
-            <strong>12,000+</strong>
-            <small>repaired</small>
-          </div>
-          <div>
-            <strong>24hr</strong>
-            <small>turnaround</small>
-          </div>
-          <div>
-            <strong>90-day</strong>
-            <small>warranty</small>
-          </div>
-        </div>
-      </div>
-      <div className="mk-services">
-        {["Mobile", "Laptop", "Watch", "Console", "Jewellery"].map((s) => (
-          <span key={s}>{s}</span>
-        ))}
-      </div>
-      <div className="mk-track">
-        <span>Tracking ID</span>
-        <i>Track</i>
-      </div>
-    </div>
-  );
-}
+export default function Showcase() {
+  const [i, setI] = useState(0);
+  const site = SITES[i];
 
-function SiteCard({ site, index }) {
   const ref = useRef(null);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -143,98 +28,102 @@ function SiteCard({ site, index }) {
     mx.set((e.clientX - r.left) / r.width - 0.5);
     my.set((e.clientY - r.top) / r.height - 0.5);
   };
-  const reset = () => {
-    mx.set(0);
-    my.set(0);
-  };
+  const reset = () => { mx.set(0); my.set(0); };
+  const next = () => setI((v) => (v + 1) % SITES.length);
 
-  return (
-    <article className={`site ${index % 2 ? "site-flip" : ""}`}>
-      <Reveal className="site-visual-wrap" y={60}>
-        <div
-          className="site-visual"
-          ref={ref}
-          onMouseMove={onMove}
-          onMouseLeave={reset}
-          style={{ perspective: 1200 }}
-        >
-          <motion.a
-            href={site.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Open ${site.name} live`}
-            className="browser site-browser"
-            style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-          >
-            <div className="browser-bar">
-              <span className="dot dot-r" />
-              <span className="dot dot-y" />
-              <span className="dot dot-g" />
-              <span className="browser-url">{site.host}</span>
-              <span className="live-pill">
-                <i /> Live
-              </span>
-            </div>
-            <div className="site-screen">
-              {site.id === "hairsncares" ? <HairMock /> : <NickMock />}
-            </div>
-          </motion.a>
-          <span className="site-no">0{index + 1}</span>
-        </div>
-      </Reveal>
-
-      <Reveal className="site-copy" delay={0.1}>
-        <span className="eyebrow">{site.cat}</span>
-        <h3>{site.name}</h3>
-        <p className="site-tagline">{site.tagline}</p>
-        <p className="site-blurb">{site.blurb}</p>
-        <div className="site-stats">
-          {site.stats.map(([v, l]) => (
-            <div key={l}>
-              <strong>{v}</strong>
-              <small>{l}</small>
-            </div>
-          ))}
-        </div>
-        <ul className="site-tags">
-          {site.tags.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
-        <a
-          href={site.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-primary"
-        >
-          Visit live site <Icon name="arrow" size={16} />
-        </a>
-      </Reveal>
-    </article>
-  );
-}
-
-export default function Showcase() {
   return (
     <section id="work" className="section showcase">
       <div className="container">
         <Reveal className="center">
-          <span className="eyebrow">
-            <Icon name="layers" size={14} /> Our work
-          </span>
+          <span className="eyebrow"><Icon name="layers" size={14} /> Our work</span>
           <h2 className="section-title">
-              Selected <span className="gradient-text">case studies</span>
+            Projects, <span className="gradient-text">live right now</span>
           </h2>
           <p className="section-sub">
-              Explore the strategy, design and engineering behind work built for real businesses.
-              Hover to tilt a preview or open the live site.
+            Real businesses, real customers. Hover to tilt the preview, pick a project below, or open the live website.
           </p>
         </Reveal>
 
-        <div className="sites">
-          {sites.map((s, i) => (
-            <SiteCard key={s.id} site={s} index={i} />
-          ))}
+        <div className="stage">
+          <div className="stage-main">
+            <div className="site-visual" ref={ref} onMouseMove={onMove} onMouseLeave={reset} style={{ perspective: 1200 }}>
+              <AnimatePresence mode="wait">
+                <motion.a
+                  key={site.id}
+                  href={site.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open ${site.name} live`}
+                  className="browser site-browser"
+                  style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+                  initial={{ opacity: 0, y: 40, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -30, scale: 0.97 }}
+                  transition={{ duration: 0.5, ease: EASE }}
+                >
+                  <div className="browser-bar">
+                    <span className="dot dot-r" /><span className="dot dot-y" /><span className="dot dot-g" />
+                    <span className="browser-url">{site.host}</span>
+                    <span className="live-pill"><i /> Live</span>
+                  </div>
+                  <div className="site-screen"><SiteMock m={site.mock} /></div>
+                </motion.a>
+              </AnimatePresence>
+              <span className="site-no">0{i + 1}</span>
+            </div>
+
+            <div className="site-copy">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={site.id}
+                  initial={{ opacity: 0, x: 30 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -30 }}
+                  transition={{ duration: 0.4, ease: EASE }}
+                >
+                  <span className="eyebrow">{site.cat}</span>
+                  <h3>{site.name}</h3>
+                  <p className="site-tagline">{site.tagline}</p>
+                  <p className="site-blurb">{site.blurb}</p>
+                  <div className="site-stats">
+                    {site.stats.map(([v, l]) => (<div key={l}><strong>{v}</strong><small>{l}</small></div>))}
+                  </div>
+                  <ul className="site-tags">{site.tags.map((t) => (<li key={t}>{t}</li>))}</ul>
+                  <div className="site-btns">
+                    <a href={site.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                      Visit live site <Icon name="arrow" size={16} />
+                    </a>
+                    <Link href={`/work/${site.id}`} className="btn btn-ghost">
+                      See every section <Icon name="layers" size={16} />
+                    </Link>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+
+          <div className="stage-tabs" role="tablist" aria-label="Projects">
+            {SITES.map((s, k) => (
+              <button
+                key={s.id}
+                role="tab"
+                aria-selected={k === i}
+                className={`stab ${k === i ? "on" : ""}`}
+                onClick={() => setI(k)}
+              >
+                <span>0{k + 1}</span>
+                <b>{s.name}</b>
+                <small>{s.cat}</small>
+                <i className="stab-bar" onAnimationEnd={k === i ? next : undefined} />
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="center" style={{ marginTop: "2.4rem" }}>
+          <Link href="/work" className="btn btn-ghost">
+            Open the Live sites tab <Icon name="arrow" size={16} />
+          </Link>
         </div>
       </div>
     </section>

@@ -36,7 +36,7 @@ const pillars = [
     no: "04",
     kicker: "AI",
     title: "Agents that talk to your customers",
-    copy: "Embedded AI consultants, smart assessments and workflow automation — like the virtual dermatologist we shipped for Hairsncares.",
+    copy: "Embedded AI consultants, smart assessments and workflow automation — so customers get answers and recommendations any time of day.",
     links: ["AI assistants", "Recommenders", "Automation"],
     icon: "bolt",
     hue: "linear-gradient(135deg,#ff9f1c,#7c5cff)",

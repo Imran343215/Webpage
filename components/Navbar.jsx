@@ -9,7 +9,7 @@ import { EASE } from "./Reveal";
 
 const links = [
   { label: "Services", href: "#services" },
-  { label: "Work", href: "#work" },
+  { label: "Live sites", href: "/work" },
   { label: "Industries", href: "#industries" },
   { label: "Team", href: "#team" },
   { label: "Stack", href: "#stack" },
@@ -74,7 +74,7 @@ export default function Navbar() {
 
         <nav className="nav-links" aria-label="Main">
           {links.map((l) => (
-            <Link key={l.href} href={resolve(l.href)} className={l.href === pathname ? "active" : ""}>
+            <Link key={l.href} href={resolve(l.href)} className={pathname === l.href || (l.href === "/work" && pathname.startsWith("/work")) ? "active" : ""}>
               {l.label}
             </Link>
           ))}

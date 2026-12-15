@@ -1,6 +1,9 @@
 const brands = [
-  "Hairsncares",
-  "iTECHNICK",
+  "MyBeautyWorld",
+  "Pavilion Barbers",
+  "The Fragrance Shop",
+  "Barakat Food",
+  "EF Medispa",
   "Next.js",
   "AI assistants",
   "E-commerce",

@@ -3,7 +3,8 @@
 import { Reveal } from "./Reveal";
 import { Icon } from "./Icons";
 import Link from "next/link";
-import { CONTACT, telHref, mailHref, waHref } from "@/lib/site";
+import { CONTACT, telHref, waHref } from "@/lib/site";
+import { EmailLink } from "./EmailProvider";
 
 export default function CTA() {
   return (
@@ -35,9 +36,9 @@ export default function CTA() {
                 <a href={telHref()} className="btn btn-ghost">
                   <Icon name="phone" size={16} /> {CONTACT.phone}
                 </a>
-                <a href={mailHref("Website enquiry")} className="btn btn-ghost">
+                <EmailLink subject="Website enquiry" className="btn btn-ghost">
                   <Icon name="mail" size={16} /> Email us
-                </a>
+                </EmailLink>
               </div>
 
               <p className="cta-note">

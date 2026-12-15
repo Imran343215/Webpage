@@ -129,3 +129,21 @@
 /* home CTA actions + btn-wa availability site-wide */
 .cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: 1.8rem; }
 .nav-links a.active { color: var(--text); }
+
+/* ---------- email chooser modal ---------- */
+.email-backdrop { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 1rem; background: rgb(0 0 0 / 0.6); backdrop-filter: blur(6px); }
+.email-modal { position: relative; width: min(440px, 100%); padding: 2rem; border-radius: calc(var(--radius, 20px) + 6px); background: var(--bg-soft); color: var(--text); border: 1px solid rgb(var(--ink) / 0.16); box-shadow: 0 40px 100px -20px rgb(0 0 0 / 0.7); display: grid; gap: 0.9rem; text-align: center; justify-items: center; }
+.email-modal h3 { font-size: 1.5rem; }
+.email-modal p { color: var(--muted); margin: -0.4rem 0 0; }
+.email-x { position: absolute; top: 0.9rem; right: 0.9rem; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 50%; cursor: pointer; color: var(--text); background: rgb(var(--ink) / 0.08); }
+.email-ico { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 16px; color: #fff; background: var(--grad); }
+.email-addr { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.7rem 0.8rem 0.7rem 1rem; border-radius: 12px; background: rgb(var(--ink) / 0.06); border: 1px solid var(--border); }
+.email-addr b { font-size: 0.95rem; overflow-wrap: anywhere; text-align: left; }
+.email-addr button, .email-copy-msg { font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; color: var(--accent-2); background: none; border: 0; white-space: nowrap; }
+.email-copy-msg { text-decoration: underline; text-underline-offset: 3px; }
+.email-opts { width: 100%; display: grid; gap: 0.55rem; }
+.email-opts a { display: flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.8rem 1rem; border-radius: 12px; text-decoration: none; font-weight: 600; color: var(--text); background: rgb(var(--ink) / 0.05); border: 1px solid var(--border); transition: 0.2s; }
+.email-opts a:hover { border-color: var(--accent); background: rgb(var(--a1) / 0.14); transform: translateY(-1px); }
+.eo-g, .eo-o { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 6px; font-size: 0.8rem; font-weight: 800; color: #fff; }
+.eo-g { background: #ea4335; }
+.eo-o { background: #0a64ad; }

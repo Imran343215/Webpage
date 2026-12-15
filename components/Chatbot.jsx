@@ -3,14 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Icon } from "./Icons";
-import { CONTACT, telHref, mailHref, waHref } from "@/lib/site";
+import { CONTACT, telHref, waHref } from "@/lib/site";
+import { useEmail } from "./EmailProvider";
 
 const CHIPS = ["Our services", "Pricing", "Timeline", "Talk to a human"];
 
 const act = {
   wa: () => ({ label: "Continue on WhatsApp", href: waHref("Hi! I'd like to know more about your services."), kind: "wa", icon: "whatsapp" }),
   call: () => ({ label: `Call ${CONTACT.phone}`, href: telHref(), kind: "ghost", icon: "phone" }),
-  mail: () => ({ label: "Email us", href: mailHref("Website enquiry"), kind: "ghost", icon: "mail" }),
+  mail: () => ({ label: "Email us", email: true, kind: "ghost", icon: "mail" }),
   form: () => ({ label: "Start your enquiry", href: "/contact#enquiry", kind: "ghost", icon: "arrow" }),
 };
 
@@ -56,6 +57,7 @@ export default function Chatbot() {
     { from: "bot", text: `Hi 👋 I'm the ${CONTACT.brand} assistant. Ask me about services, pricing or timelines — or continue straight on WhatsApp for the fastest reply.`, actions: [act.wa()] },
   ]);
   const endRef = useRef(null);
+  const { openEmail } = useEmail();
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
@@ -104,7 +106,11 @@ export default function Chatbot() {
                     <p>{m.text}</p>
                     {m.actions && (
                       <div className="bubble-actions">
-                        {m.actions.map((a) => (
+                        {m.actions.map((a) => a.email ? (
+                          <button key={a.label} type="button" className={`chat-act ${a.kind}`} onClick={() => openEmail({ subject: "Website enquiry" })}>
+                            <Icon name={a.icon} size={15} /> {a.label}
+                          </button>
+                        ) : (
                           <a
                             key={a.label}
                             href={a.href}

@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Reveal, EASE } from "./Reveal";
 import { Icon } from "./Icons";
 import { CONTACT, telHref, mailHref, waHref, mapsHref } from "@/lib/site";
+import { EmailLink, useEmail } from "./EmailProvider";
 
 const SERVICES = [
   { id: "Custom Software", icon: "code" },
@@ -24,7 +25,7 @@ const STEPS = ["Services", "Your project", "Your details"];
 
 const cards = [
   { icon: "phone", label: "Call us", value: CONTACT.phone, href: telHref() },
-  { icon: "mail", label: "Email us", value: CONTACT.email, href: mailHref("Website enquiry") },
+  { icon: "mail", label: "Email us", value: CONTACT.email, mail: true },
   { icon: "whatsapp", label: "WhatsApp", value: "Chat with us now", href: waHref("Hi! I'd like to discuss a project."), ext: true },
   { icon: "pin", label: "Visit us", value: CONTACT.addressLines[1] || CONTACT.addressLines[0], href: mapsHref(), ext: true },
 ];
@@ -44,6 +45,7 @@ export default function EnquirySection() {
   const [d, setD] = useState({ name: "", email: "", phone: "", company: "" });
   const [err, setErr] = useState({});
   const [sent, setSent] = useState(null); // "wa" | "mail"
+  const { openEmail } = useEmail();
 
   const toggle = (id) => setServices((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
 
@@ -78,7 +80,7 @@ export default function EnquirySection() {
   };
   const sendEmail = () => {
     if (!validateDetails()) return;
-    window.location.href = mailHref(`Project enquiry — ${d.name}`, message());
+    openEmail({ subject: `Project enquiry — ${d.name}`, body: message() });
     setSent("mail");
   };
 
@@ -101,11 +103,19 @@ export default function EnquirySection() {
           <div className="info-cards">
             {cards.map((c, i) => (
               <Reveal key={c.label} delay={0.05 * i} y={20}>
-                <a className="info-card" href={c.href} {...(c.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                  <span className="info-ico"><Icon name={c.icon} size={20} /></span>
-                  <span className="info-txt"><small>{c.label}</small><b>{c.value}</b></span>
-                  <Icon name="arrow" size={16} className="info-arrow" />
-                </a>
+                {(() => {
+                  const Tag = c.mail ? EmailLink : "a";
+                  const props = c.mail
+                    ? { subject: "Website enquiry" }
+                    : { href: c.href, ...(c.ext ? { target: "_blank", rel: "noopener noreferrer" } : {}) };
+                  return (
+                    <Tag className="info-card" {...props}>
+                      <span className="info-ico"><Icon name={c.icon} size={20} /></span>
+                      <span className="info-txt"><small>{c.label}</small><b>{c.value}</b></span>
+                      <Icon name="arrow" size={16} className="info-arrow" />
+                    </Tag>
+                  );
+                })()}
               </Reveal>
             ))}
           </div>
@@ -127,11 +137,11 @@ export default function EnquirySection() {
             {sent ? (
               <motion.div className="form-done" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>
                 <span className="success-check"><Icon name="check" size={26} /></span>
-                <h3>{sent === "wa" ? "WhatsApp is opening…" : "Your email app is opening…"}</h3>
-                <p>Just press <b>Send</b> in {sent === "wa" ? "WhatsApp" : "your mail app"} and your enquiry is with us. We reply within 24 hours.</p>
+                <h3>{sent === "wa" ? "WhatsApp is opening…" : "Pick your email app"}</h3>
+                <p>{sent === "wa" ? <>Just press <b>Send</b> in WhatsApp and your enquiry is with us.</> : <>Choose Gmail, Outlook or your mail app, then press <b>Send</b>.</>} We reply within 24 hours.</p>
                 <div className="done-links">
                   <a className="btn btn-ghost" href={waHref(message())} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={16} /> Open WhatsApp again</a>
-                  <a className="btn btn-ghost" href={mailHref(`Project enquiry — ${d.name}`, message())}><Icon name="mail" size={16} /> Open email again</a>
+                  <button className="btn btn-ghost" onClick={() => openEmail({ subject: `Project enquiry — ${d.name}`, body: message() })}><Icon name="mail" size={16} /> Open email again</button>
                 </div>
                 <button className="link-btn" onClick={reset}>Start another enquiry</button>
               </motion.div>

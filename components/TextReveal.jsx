@@ -25,7 +25,7 @@ export default function TextReveal() {
   });
 
   const text =
-    "We don't just launch websites. We build digital products that sell, earn trust and feel alive — from AI-powered clinics to local repair desks, the same craft goes into all of it.";
+    "We don't just launch websites. We build digital products that sell, earn trust and feel alive — from beauty stores and medical spas to barbershops and grocers, the same craft goes into all of it.";
   const hotWords = new Set(["sell,", "trust", "alive", "AI-powered"]);
   const words = text.split(" ");
 
