@@ -152,6 +152,46 @@ export function Icon({ name, size = 20, ...props }) {
           <path d="M7.5 4.5v15l13-7.5-13-7.5z" />
         </svg>
       );
+    case "whatsapp":
+      return (
+        <svg {...common}>
+          <path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.5L3 21z" />
+          <path d="M9 8.8c.2 3 2.8 5.6 5.9 6.2l1.2-1.4-2-1-.9.7a4.6 4.6 0 0 1-2.3-2.3l.7-.9-1-2L9 8.8z" />
+        </svg>
+      );
+    case "pin":
+      return (
+        <svg {...common}>
+          <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z" />
+          <circle cx="12" cy="10" r="2.5" />
+        </svg>
+      );
+    case "chat":
+      return (
+        <svg {...common}>
+          <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.6A8 8 0 1 1 21 12z" />
+        </svg>
+      );
+    case "send":
+      return (
+        <svg {...common}>
+          <path d="M21 3L10 14M21 3l-7 18-4-7-7-4 18-7z" />
+        </svg>
+      );
+    case "user":
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21a8 8 0 0 1 16 0" />
+        </svg>
+      );
+    case "clock":
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </svg>
+      );
     default:
       return <svg {...common} />;
   }

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Icon } from "./Icons";
 import { EASE } from "./Reveal";
@@ -13,11 +15,16 @@ const links = [
   { label: "Stack", href: "#stack" },
   { label: "Pricing", href: "#pricing" },
   { label: "FAQ", href: "#faq" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const home = pathname === "/";
+  // On other pages, section anchors point back to the home page.
+  const resolve = (href) => (href.startsWith("#") && !home ? `/${href}` : href);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -29,8 +36,9 @@ export default function Navbar() {
   // Scroll to a section explicitly so mobile-menu clicking works even
   // though the menu (and its <a>) is unmounted by React on close.
   const handleNav = (e, href) => {
-    e.preventDefault();
     setOpen(false);
+    if (!href.startsWith("#") || !home) return; // let the browser / router navigate
+    e.preventDefault();
     const target = document.querySelector(href);
     if (!target) return;
     setTimeout(() => {
@@ -57,26 +65,26 @@ export default function Navbar() {
       }}
     >
       <div className="container nav-inner">
-        <a href="#top" className="brand" onClick={() => setOpen(false)}>
+        <Link href="/" className="brand" onClick={() => setOpen(false)}>
           <span className="brand-mark">
             <Icon name="spark" size={18} />
           </span>
           Webscape<span className="gradient-text">.</span>
-        </a>
+        </Link>
 
         <nav className="nav-links" aria-label="Main">
           {links.map((l) => (
-            <a key={l.href} href={l.href}>
+            <Link key={l.href} href={resolve(l.href)} className={l.href === pathname ? "active" : ""}>
               {l.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
         <div className="nav-cta">
-          <a href="#contact" className="btn btn-primary nav-btn">
+          <Link href="/contact#enquiry" className="btn btn-primary nav-btn">
             Start a project
             <Icon name="arrow" size={16} />
-          </a>
+          </Link>
           <button
             className="nav-toggle"
             aria-label="Toggle menu"
@@ -100,7 +108,7 @@ export default function Navbar() {
               {links.map((l, i) => (
                 <motion.a
                   key={l.href}
-                  href={l.href}
+                  href={resolve(l.href)}
                   onClick={(e) => handleNav(e, l.href)}
                   initial={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -109,13 +117,9 @@ export default function Navbar() {
                   {l.label}
                 </motion.a>
               ))}
-              <a
-                href="#contact"
-                className="btn btn-primary mobile-cta"
-                onClick={(e) => handleNav(e, "#contact")}
-              >
+              <Link href="/contact#enquiry" className="btn btn-primary mobile-cta" onClick={() => setOpen(false)}>
                 Start a project <Icon name="arrow" size={16} />
-              </a>
+              </Link>
             </div>
           </motion.nav>
         )}

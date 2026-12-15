@@ -19,6 +19,7 @@ import Footer from "@/components/Footer";
 import TechOrbit from "@/components/TechOrbit";
 import CodeDemo from "@/components/CodeDemo";
 import Pricing from "@/components/Pricing";
+import Chatbot from "@/components/Chatbot";
 
 export default function Home() {
   return (
@@ -46,6 +47,7 @@ export default function Home() {
         <CTA />
       </main>
       <Footer />
+      <Chatbot />
     </>
   );
 }

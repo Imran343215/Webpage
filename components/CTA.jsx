@@ -1,19 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import { Reveal } from "./Reveal";
 import { Icon } from "./Icons";
+import Link from "next/link";
+import { CONTACT, telHref, mailHref, waHref } from "@/lib/site";
 
 export default function CTA() {
-  const [sent, setSent] = useState(false);
-  const [email, setEmail] = useState("");
-
-  const submit = (e) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-    setSent(true);
-  };
-
   return (
     <section id="contact" className="section" style={{ paddingBottom: "5rem" }}>
       <div className="container">
@@ -33,31 +25,20 @@ export default function CTA() {
                 business day with honest next steps — free site review included.
               </p>
 
-              {sent ? (
-                <div className="cta-success">
-                  <span className="success-check">
-                    <Icon name="check" size={22} />
-                  </span>
-                  <div>
-                    <strong>You're on the list!</strong>
-                    <p>We'll get back to you within 24 hours.</p>
-                  </div>
-                </div>
-              ) : (
-                <form className="cta-form" onSubmit={submit}>
-                  <input
-                    type="email"
-                    required
-                    placeholder="you@yourcompany.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    aria-label="Email address"
-                  />
-                  <button type="submit" className="btn btn-primary">
-                    Start a project <Icon name="arrow" size={16} />
-                  </button>
-                </form>
-              )}
+              <div className="cta-actions">
+                <Link href="/contact#enquiry" className="btn btn-primary">
+                  Start your enquiry <Icon name="arrow" size={16} />
+                </Link>
+                <a href={waHref("Hi! I'd like to discuss a project.")} target="_blank" rel="noopener noreferrer" className="btn btn-wa">
+                  <Icon name="whatsapp" size={16} /> WhatsApp
+                </a>
+                <a href={telHref()} className="btn btn-ghost">
+                  <Icon name="phone" size={16} /> {CONTACT.phone}
+                </a>
+                <a href={mailHref("Website enquiry")} className="btn btn-ghost">
+                  <Icon name="mail" size={16} /> Email us
+                </a>
+              </div>
 
               <p className="cta-note">
                 <Icon name="shield" size={14} /> No spam. No pressure. Just a

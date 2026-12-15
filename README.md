@@ -49,3 +49,10 @@ The database and settings document are created when a theme is first applied. Th
 If Node reports `querySrv ECONNREFUSED`, use the cluster's standard seed-list connection string (`mongodb://...`) from Atlas instead of an SRV URI (`mongodb+srv://...`). Keep `.env.local` private and configure the same values in the deployed app. The admin credentials previously shown in the demo login should be replaced before deployment.
 - Added sections: Services, industries served and the studio team, alongside the existing case studies, testimonials and contact CTA.
 - Motion includes scroll reveals, staggered cards, hover lift, theme-reactive hero canvases and the existing pinned/scroll-scrubbed storytelling.
+
+## Contact page
+
+- `/contact`: 3-step enquiry form, tap-to-call / email / WhatsApp cards, office map, FAQ.
+- Set your real phone, email, WhatsApp and address in `.env.local` (see `.env.example`) or `lib/site.js`.
+- `tel:` opens the dialer, `mailto:` opens the mail app, `wa.me` opens WhatsApp (app on phones, WhatsApp Web/Desktop on computers).
+- Chatbot: `components/Chatbot.jsx` (rule-based; edit `answer()` for your own replies).

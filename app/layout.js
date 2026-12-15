@@ -3,6 +3,8 @@ import "./components.css";
 import "./themes.css";
 import "./showcase.css";
 import "./sections.css";
+import "./chatbot.css";
+import "./contact.css";
 import { Inter, Space_Grotesk, JetBrains_Mono, Syne } from "next/font/google";
 import ThemeProvider from "@/components/ThemeProvider";
 import { DEFAULT_THEME, THEME_IDS } from "@/lib/themes";

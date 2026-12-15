@@ -1,9 +1,12 @@
 import { Icon } from "./Icons";
+import { CONTACT, telHref, mailHref, waHref } from "@/lib/site";
 
 const cols = [
   {
     title: "Company",
-    links: ["About", "Work", "Process", "Careers", "Contact"],
+    links: ["About", "Work", "Process", "Contact"],
+    hrefs: ["/#about", "/#work", "/#process", "/contact"],
+    internal: true,
   },
   {
     title: "Services",
@@ -15,6 +18,14 @@ const cols = [
     hrefs: ["https://www.hairsncares.com/", "https://nick-mu.vercel.app/"],
   },
 ];
+
+const contactCol = {
+  title: "Contact",
+  links: [CONTACT.phone, CONTACT.email, "WhatsApp us"],
+  hrefs: [telHref(), mailHref("Website enquiry"), waHref("Hi! I'd like to discuss a project.")],
+  externalLast: true,
+};
+cols.push(contactCol);
 
 const socials = ["twitter", "linkedin", "dribbble"];
 
@@ -50,7 +61,7 @@ export default function Footer() {
               <ul>
                 {c.links.map((l) => (
                   <li key={l}>
-                    <a href={c.hrefs ? c.hrefs[c.links.indexOf(l)] : "#top"} {...(c.hrefs ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{l}</a>
+                    <a href={c.hrefs ? c.hrefs[c.links.indexOf(l)] : "#top"} {...(c.hrefs && !c.internal && !c.externalLast ? { target: "_blank", rel: "noopener noreferrer" } : {})} {...(c.externalLast && l === "WhatsApp us" ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{l}</a>
                   </li>
                 ))}
               </ul>
