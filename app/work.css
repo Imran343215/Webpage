@@ -116,3 +116,16 @@
   .pd-sec-no { display: none; }
   .pd-dl > div { grid-template-columns: 1fr; gap: 0.2rem; }
 }
+
+/* ---------- home: all projects at full size ---------- */
+.sites { gap: 7rem; }
+.work-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 1.6rem; }
+.work-jump a { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; text-decoration: none; color: var(--text); background: var(--panel); border: 1px solid var(--border); transition: 0.25s; }
+.work-jump a:hover { border-color: var(--accent); background: rgb(var(--a1) / 0.12); transform: translateY(-2px); }
+.work-jump span { color: var(--muted); font-size: 0.72rem; }
+.site { scroll-margin-top: 110px; }
+.site-inside { margin: 0 0 1.6rem; }
+.site-inside b { display: block; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-2); margin-bottom: 0.7rem; }
+.site-inside ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.site-inside li { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.76rem; padding: 0.3rem 0.65rem; border-radius: 999px; background: var(--panel); border: 1px solid var(--border); }
+.site-inside li span { color: var(--muted); font-size: 0.68rem; font-variant-numeric: tabular-nums; }
