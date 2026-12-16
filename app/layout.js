@@ -6,6 +6,7 @@ import "./sections.css";
 import "./chatbot.css";
 import "./contact.css";
 import "./work.css";
+import "./trust.css";
 import { Inter, Space_Grotesk, JetBrains_Mono, Syne } from "next/font/google";
 import ThemeProvider from "@/components/ThemeProvider";
 import EmailProvider from "@/components/EmailProvider";

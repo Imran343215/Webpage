@@ -20,6 +20,11 @@ import TechOrbit from "@/components/TechOrbit";
 import CodeDemo from "@/components/CodeDemo";
 import Pricing from "@/components/Pricing";
 import Chatbot from "@/components/Chatbot";
+import TrustStrip from "@/components/TrustStrip";
+import Quality from "@/components/Quality";
+import Compare from "@/components/Compare";
+import OurPromise from "@/components/Promise";
+import Planner from "@/components/Planner";
 
 export default function Home() {
   return (
@@ -29,6 +34,7 @@ export default function Home() {
       <main>
         <Hero />
         <Marquee />
+        <TrustStrip />
         <TextReveal />
         <Pillars />
         <Services />
@@ -37,10 +43,14 @@ export default function Home() {
         <TechOrbit />
         <CodeDemo />
         <Showcase />
+        <Quality />
+        <Compare />
         <WhyUs />
         <Process />
+        <OurPromise />
         <About />
         <StudioTeam />
+        <Planner />
         <Pricing />
         <Testimonials />
         <FAQ />

@@ -62,3 +62,7 @@ If Node reports `querySrv ECONNREFUSED`, use the cluster's standard seed-list co
 - `/work`: index of all projects with category filter. `/work/[slug]`: detail page per project.
 - Each detail page has a hero, stats, a section-by-section walkthrough with a sticky page map, key page links, features and an opt-in live preview (iframe; some sites block embedding).
 - All project data lives in `lib/projects.js`. Add a project there (plus a `mock` palette) and its pages appear automatically.
+
+## Trust sections (home page)
+
+`TrustStrip` (count-up facts), `Quality` (animated gauges + launch checklist), `Compare` (vs templates / agencies), `Promise` (six commitments), `Planner` (project timeline estimator + free website audit). Edit the copy at the top of each file to match your real terms.
