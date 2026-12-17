@@ -7,6 +7,7 @@ import { EASE } from "./Reveal";
 import Magnetic from "./Magnetic";
 import FxCanvas from "./FxCanvas";
 import { useTheme } from "./ThemeProvider";
+import { useAnim } from "./AnimationProvider";
 
 const headline = ["Software", "that", "ships", "fast", "&", "scales."];
 
@@ -21,6 +22,8 @@ const particles = [
 
 export default function Hero() {
   const { theme, fx } = useTheme();
+  const { hero } = useAnim();
+  const heroFx = hero === "default" ? theme : hero;
   const ref = useRef(null);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -54,7 +57,7 @@ export default function Hero() {
       }}
     >
       <div className="aurora" />
-      <FxCanvas key={theme + fx} themeId={theme} level={fx} className="hero-fx" />
+      <FxCanvas key={heroFx + theme + fx} themeId={heroFx} level={fx} className="hero-fx" />
       <div className="hero-halo" />
       <div className="grid-overlay" />
 

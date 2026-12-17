@@ -7,11 +7,15 @@ import "./chatbot.css";
 import "./contact.css";
 import "./work.css";
 import "./trust.css";
+import "./effects.css";
 import { Inter, Space_Grotesk, JetBrains_Mono, Syne } from "next/font/google";
 import ThemeProvider from "@/components/ThemeProvider";
 import EmailProvider from "@/components/EmailProvider";
+import AnimationProvider from "@/components/AnimationProvider";
+import SiteEffects from "@/components/SiteEffects";
+import { DEFAULT_ANIM } from "@/lib/animations";
 import { DEFAULT_THEME, THEME_IDS } from "@/lib/themes";
-import { getSharedTheme } from "@/lib/site-settings";
+import { getSharedTheme, getSharedAnimations } from "@/lib/site-settings";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const spaceGrotesk = Space_Grotesk({
@@ -23,7 +27,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 const syne = Syne({ subsets: ["latin"], variable: "--font-syne", weight: ["600", "700", "800"] });
 
 // Apply explicit preview links before paint; the shared theme is rendered by the server.
-const themeScript = `(function(){try{var ids=${JSON.stringify(THEME_IDS)};var d=document.documentElement;var q=new URLSearchParams(location.search).get('theme');if(q&&ids.indexOf(q)>-1)d.dataset.theme=q;var fx=localStorage.getItem('ws-fx');if(fx)d.dataset.fx=fx;var c=localStorage.getItem('ws-cursor');if(c)d.dataset.cursor=c;var g=localStorage.getItem('ws-grain');if(g)d.dataset.grain=g;}catch(e){}})();`;
+const themeScript = `(function(){try{var ids=${JSON.stringify(THEME_IDS)};var d=document.documentElement;var q=new URLSearchParams(location.search).get('theme');if(q&&ids.indexOf(q)>-1)d.dataset.theme=q;var qa=new URLSearchParams(location.search);if(qa.has('hero')){d.dataset.herofx=qa.get('hero')}if(qa.has('anim')){var av=qa.get('anim');d.dataset.anim=av==='none'?'':av.split(',').join(' ')}var an=' '+(d.dataset.anim||'')+' ';if(an.indexOf(' intro ')>-1){var seen=false;try{seen=sessionStorage.getItem('ws-intro')==='1'}catch(e){}if(!seen||qa.has('embed')){d.classList.add('intro-pending');setTimeout(function(){d.classList.remove('intro-pending')},4500)}}var fx=localStorage.getItem('ws-fx');if(fx)d.dataset.fx=fx;var c=localStorage.getItem('ws-cursor');if(c)d.dataset.cursor=c;var g=localStorage.getItem('ws-grain');if(g)d.dataset.grain=g;}catch(e){}})();`;
 
 export const metadata = {
   title: "Webscape — Custom Software, AI & Web Products",
@@ -42,6 +46,12 @@ export const dynamic = "force-dynamic";
 export default async function RootLayout({ children }) {
   let initialTheme = DEFAULT_THEME;
   let initialThemeError = false;
+  let initialAnim = DEFAULT_ANIM;
+  try {
+    initialAnim = await getSharedAnimations();
+  } catch (error) {
+    console.error("Unable to load the shared animations for server rendering:", error);
+  }
   try {
     initialTheme = await getSharedTheme();
   } catch (error) {
@@ -53,6 +63,8 @@ export default async function RootLayout({ children }) {
     <html
       lang="en"
       data-theme={initialTheme}
+      data-herofx={initialAnim.hero}
+      data-anim={initialAnim.effects.join(" ")}
       suppressHydrationWarning
       className={`${inter.variable} ${spaceGrotesk.variable} ${mono.variable} ${syne.variable}`}
     >
@@ -61,7 +73,10 @@ export default async function RootLayout({ children }) {
       </head>
       <body>
         <ThemeProvider initialTheme={initialTheme} initialThemeError={initialThemeError}>
-          <EmailProvider>{children}</EmailProvider>
+          <AnimationProvider initial={initialAnim}>
+            <EmailProvider>{children}</EmailProvider>
+            <SiteEffects />
+          </AnimationProvider>
         </ThemeProvider>
       </body>
     </html>

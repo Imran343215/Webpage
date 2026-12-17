@@ -6,6 +6,8 @@ import "./admin.css";
 import FxCanvas from "@/components/FxCanvas";
 import { STORAGE, useTheme } from "@/components/ThemeProvider";
 import { THEMES, DEFAULT_THEME } from "@/lib/themes";
+import { useAnim } from "@/components/AnimationProvider";
+import { HERO_OPTIONS, EFFECTS, PRESETS, normalizeAnim } from "@/lib/animations";
 import { Icon } from "@/components/Icons";
 
 const DEVICES = { desktop: 1440, tablet: 820, mobile: 390 };
@@ -119,7 +121,7 @@ function ThemeCard({ t, selected, active, saving, onSelect, onApply }) {
 }
 
 /* ----------------------------- Preview ----------------------------- */
-function Preview({ themeId, device, reloadKey }) {
+function Preview({ themeId, device, reloadKey, extra = "" }) {
   const boxRef = useRef(null);
   const [cw, setCw] = useState(700);
   useEffect(() => {
@@ -134,13 +136,112 @@ function Preview({ themeId, device, reloadKey }) {
     <div className="preview-box" ref={boxRef}>
       <div className="preview-frame" style={{ width: dw * scale, height: H }}>
         <iframe
-          key={`${themeId}-${reloadKey}`}
+          key={`${themeId}-${reloadKey}-${extra}`}
           title="Live site preview"
-          src={`/?theme=${themeId}&embed=1`}
+          src={`/?theme=${themeId}&embed=1${extra}`}
           style={{ width: dw, height: H / scale, transform: `scale(${scale})`, transformOrigin: "0 0" }}
         />
       </div>
     </div>
+  );
+}
+
+
+/* ------------------------- Animation studio ------------------------- */
+function Scramble({ text }) {
+  const [t, setT] = useState(text);
+  useEffect(() => {
+    const g = "!<>-_/[]{}=+*^?#0123456789";
+    let i = 0;
+    const id = setInterval(() => {
+      i = (i + 1) % 26;
+      setT(text.split("").map((c, k) => (k < i - 4 ? c : g[(Math.random() * g.length) | 0])).join(""));
+    }, 90);
+    return () => clearInterval(id);
+  }, [text]);
+  return <span>{t}</span>;
+}
+
+function Demo({ id }) {
+  if (id === "decode") return <div className="ademo ademo-text"><Scramble text="DECODE" /></div>;
+  if (id === "trail") return <div className="ademo ademo-trail"><i /><i /><i /><i /></div>;
+  if (id === "blob") return <div className="ademo ademo-blob"><i /><b /></div>;
+  if (id === "burst") return <div className="ademo ademo-burst">{Array.from({ length: 10 }).map((_, k) => (<i key={k} style={{ "--a": `${k * 36}deg` }} />))}</div>;
+  if (id === "tilt") return <div className="ademo ademo-tilt"><b /></div>;
+  if (id === "skew") return <div className="ademo ademo-skew"><i /><i /><i /></div>;
+  if (id === "intro") return <div className="ademo ademo-intro"><i /><i /><b>W</b></div>;
+  return null;
+}
+
+function AnimStudio({ draft, setDraft, dirty, saving, onSave, onReset }) {
+  const wow = HERO_OPTIONS.filter((h) => h.wow);
+  const rest = HERO_OPTIONS.filter((h) => !h.wow);
+  const toggle = (id) =>
+    setDraft((d) => ({ ...d, effects: d.effects.includes(id) ? d.effects.filter((x) => x !== id) : [...d.effects, id] }));
+  const on = draft.effects.length + (wow.some((w) => w.id === draft.hero) ? 1 : 0);
+
+  return (
+    <section className="studio">
+      <div className="admin-title" style={{ marginTop: "2.6rem" }}>
+        <h1>Animation studio</h1>
+        <p>10 show-stopping animations. Turn them on or off, preview the result live on the right, then save to publish for every visitor.</p>
+      </div>
+
+      <div className="presets">
+        <span>Presets</span>
+        {PRESETS.map((p) => (
+          <button key={p.id} className="a-btn" onClick={() => setDraft({ hero: p.hero, effects: p.effects })}>{p.name}</button>
+        ))}
+        <button className="a-btn" onClick={() => setDraft({ hero: "default", effects: [] })}>All off</button>
+      </div>
+
+      <h3 className="studio-h">Hero backgrounds <small>pick one</small></h3>
+      <div className="agrid">
+        {wow.map((h, i) => (
+          <article key={h.id} data-theme="nexus" className={`acard ${draft.hero === h.id ? "is-on" : ""}`} onClick={() => setDraft((d) => ({ ...d, hero: h.id }))}>
+            <div className="acard-fx"><FxCanvas themeId={h.id} level="lite" dprCap={1} /><span className="acard-no">{String(i + 1).padStart(2, "0")}</span></div>
+            <div className="acard-body">
+              <div className="acard-head"><h4>{h.name}</h4><span className="radio">{draft.hero === h.id && <i />}</span></div>
+              <p>{h.desc}</p>
+              <span className="acard-cat">Hero background</span>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div className="hero-opts">
+        {rest.map((h) => (
+          <button key={h.id} className={`chip-a ${draft.hero === h.id ? "on" : ""}`} onClick={() => setDraft((d) => ({ ...d, hero: h.id }))} title={h.desc}>{h.name}</button>
+        ))}
+      </div>
+
+      <h3 className="studio-h">Site-wide effects <small>turn on any combination</small></h3>
+      <div className="agrid">
+        {EFFECTS.map((e, i) => {
+          const active = draft.effects.includes(e.id);
+          return (
+            <article key={e.id} data-theme="nexus" className={`acard ${active ? "is-on" : ""}`} onClick={() => toggle(e.id)}>
+              <div className="acard-fx"><Demo id={e.id} /><span className="acard-no">{String(i + 4).padStart(2, "0")}</span></div>
+              <div className="acard-body">
+                <div className="acard-head">
+                  <h4>{e.name}</h4>
+                  <button className={`switch ${active ? "on" : ""}`} aria-label={`Toggle ${e.name}`} onClick={(ev) => { ev.stopPropagation(); toggle(e.id); }}><i /></button>
+                </div>
+                <p>{e.desc}</p>
+                <span className="acard-cat">{e.cat}</span>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <div className="studio-bar">
+        <div><b>{on} animation{on === 1 ? "" : "s"} selected</b><span>{dirty ? "Unsaved changes — the preview shows them." : "Matches what visitors see now."}</span></div>
+        <div className="studio-actions">
+          <button className="a-btn" onClick={onReset} disabled={!dirty}>Undo changes</button>
+          <button className="a-btn a-btn-primary" onClick={onSave} disabled={!dirty || saving}>{saving ? "Saving..." : "Save for everyone"}</button>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -155,6 +256,32 @@ function Dashboard({ onLogout }) {
   const [toast, setToast] = useState("");
   const [origin, setOrigin] = useState("");
   const [savingTheme, setSavingTheme] = useState(false);
+  const { hero: liveHero, effects: liveEffects, setAnim } = useAnim();
+  const [draft, setDraft] = useState({ hero: liveHero, effects: liveEffects });
+  const [savingAnim, setSavingAnim] = useState(false);
+  const liveKey = JSON.stringify({ hero: liveHero, effects: liveEffects });
+  const animDirty = JSON.stringify(normalizeAnim(draft)) !== liveKey;
+  const previewExtra = `&hero=${draft.hero}&anim=${draft.effects.length ? draft.effects.join(",") : "none"}`;
+
+  const saveAnim = async () => {
+    if (savingAnim) return;
+    setSavingAnim(true);
+    try {
+      const response = await fetch("/api/site-settings/animations", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(normalizeAnim(draft)),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Unable to save animations.");
+      setAnim(result);
+      say("Animations saved — live for every visitor");
+    } catch (error) {
+      say(error.message || "Unable to save animations.");
+    } finally {
+      setSavingAnim(false);
+    }
+  };
 
   useEffect(() => {
     setOrigin(location.origin);
@@ -238,6 +365,15 @@ function Dashboard({ onLogout }) {
               />
             ))}
           </div>
+
+          <AnimStudio
+            draft={draft}
+            setDraft={setDraft}
+            dirty={animDirty}
+            saving={savingAnim}
+            onSave={saveAnim}
+            onReset={() => setDraft({ hero: liveHero, effects: liveEffects })}
+          />
         </section>
 
         <aside className="admin-right">
@@ -253,7 +389,7 @@ function Dashboard({ onLogout }) {
                 ))}
               </div>
             </div>
-            <Preview themeId={selected} device={device} reloadKey={reloadKey} />
+            <Preview themeId={selected} device={device} reloadKey={reloadKey} extra={previewExtra} />
             <div className="panel-actions">
               <button className="a-btn a-btn-primary" onClick={() => apply(selected)} disabled={active === selected || savingTheme}>
                 {savingTheme ? "Saving..." : active === selected ? "Currently applied" : `Apply “${sel.name}”`}

@@ -7,15 +7,18 @@ import { Icon } from "./Icons";
 import Magnetic from "./Magnetic";
 import FxCanvas from "./FxCanvas";
 import { useTheme } from "./ThemeProvider";
+import { useAnim } from "./AnimationProvider";
 import { CONTACT, telHref, waHref, directionsHref, mapsHref } from "@/lib/site";
 
 export function ContactHero() {
   const { theme, fx } = useTheme();
+  const { hero } = useAnim();
+  const heroFx = hero === "default" ? theme : hero;
   const words = ["Let's", "talk", "about", "your", "project"];
   return (
     <section className="contact-hero">
       <div className="aurora" />
-      <FxCanvas key={theme + fx} themeId={theme} level={fx} className="hero-fx" />
+      <FxCanvas key={heroFx + theme + fx} themeId={heroFx} level={fx} className="hero-fx" />
       <div className="container contact-hero-inner">
         <nav className="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><b>Contact</b></nav>
         <h1 className="hero-title" aria-label={words.join(" ")}>

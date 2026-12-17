@@ -8,10 +8,13 @@ import { Icon } from "./Icons";
 import SiteMock from "./SiteMock";
 import FxCanvas from "./FxCanvas";
 import { useTheme } from "./ThemeProvider";
+import { useAnim } from "./AnimationProvider";
 import { PROJECTS, PROJECT_TYPES } from "@/lib/projects";
 
 export default function WorkIndex() {
   const { theme, fx } = useTheme();
+  const { hero } = useAnim();
+  const heroFx = hero === "default" ? theme : hero;
   const [filter, setFilter] = useState("All");
   const list = PROJECTS.filter((p) => filter === "All" || p.type === filter);
   const words = ["Live", "sites"];
@@ -20,7 +23,7 @@ export default function WorkIndex() {
     <main>
       <section className="contact-hero work-hero">
         <div className="aurora" />
-        <FxCanvas key={theme + fx} themeId={theme} level={fx} className="hero-fx" />
+        <FxCanvas key={heroFx + theme + fx} themeId={heroFx} level={fx} className="hero-fx" />
         <div className="container contact-hero-inner">
           <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><b>Live sites</b></nav>
           <h1 className="hero-title">

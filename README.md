@@ -66,3 +66,10 @@ If Node reports `querySrv ECONNREFUSED`, use the cluster's standard seed-list co
 ## Trust sections (home page)
 
 `TrustStrip` (count-up facts), `Quality` (animated gauges + launch checklist), `Compare` (vs templates / agencies), `Promise` (six commitments), `Planner` (project timeline estimator + free website audit). Edit the copy at the top of each file to match your real terms.
+
+## Animation studio (/admin)
+
+- 10 animations: 3 hero backgrounds (Quantum Knot, Hyperspace Warp, DNA Helix) + 7 site-wide effects (Comet Cursor Trail, Liquid Cursor, Click Burst, 3D Glare Tilt, Text Decode, Elastic Scroll, Cinematic Intro). Theme backgrounds can also be picked as the hero.
+- Admin picks them, previews live (unsaved changes show in the preview), then "Save for everyone" stores them in MongoDB (`site_settings` / `site-animations`) via `/api/site-settings/animations` (PUT needs the admin session).
+- Preview any combination with `/?hero=warp&anim=trail,burst,intro` (`anim=none` = all effects off).
+- Code: `lib/animations.js`, `lib/fx.js`, `components/SiteEffects.jsx`, `app/effects.css`.
