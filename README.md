@@ -73,3 +73,7 @@ If Node reports `querySrv ECONNREFUSED`, use the cluster's standard seed-list co
 - Admin picks them, previews live (unsaved changes show in the preview), then "Save for everyone" stores them in MongoDB (`site_settings` / `site-animations`) via `/api/site-settings/animations` (PUT needs the admin session).
 - Preview any combination with `/?hero=warp&anim=trail,burst,intro` (`anim=none` = all effects off).
 - Code: `lib/animations.js`, `lib/fx.js`, `components/SiteEffects.jsx`, `app/effects.css`.
+
+## Mobile layout
+
+`app/mobile.css` (loaded last) holds the small-screen fixes: no sideways scroll, centred tech orbit, fitted comparison table, compact chat button and footer. Test with Chrome DevTools at 360, 390 and 414px wide.

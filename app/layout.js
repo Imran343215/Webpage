@@ -8,6 +8,7 @@ import "./contact.css";
 import "./work.css";
 import "./trust.css";
 import "./effects.css";
+import "./mobile.css";
 import { Inter, Space_Grotesk, JetBrains_Mono, Syne } from "next/font/google";
 import ThemeProvider from "@/components/ThemeProvider";
 import EmailProvider from "@/components/EmailProvider";

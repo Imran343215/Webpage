@@ -1,0 +1,62 @@
+/* =========================================================
+   Mobile polish — loaded last so it can fix alignment
+   ========================================================= */
+
+/* Never allow sideways scrolling (clip keeps position: sticky working) */
+html, body { max-width: 100%; overflow-x: clip; }
+img, svg, video, canvas, iframe { max-width: 100%; }
+
+/* Grid/flex children may shrink below their content width */
+[class*="-grid"] > *, .container > *, .hero-inner > *, .stage-main > * { min-width: 0; }
+
+/* long emails / URLs never push the layout */
+.info-txt b, .email-addr b, .addr, .footer a, .pd-dl dd { overflow-wrap: anywhere; }
+
+@media (max-width: 980px) {
+  /* Tech orbit: scale with the individual `scale` property so it composes with the tilt transform */
+  .orbit-stage { display: block; position: relative; transform: none !important; margin: 0 !important; height: 360px; overflow: hidden; }
+  .orbit { position: absolute; left: 50%; top: 50%; margin: -300px 0 0 -300px; scale: 0.56; }
+}
+
+/* Preview mockups: hide the decorative graphic when the preview is narrow so it never covers text */
+@container (max-width: 560px) {
+  .mk--center .mkv { display: none; }
+}
+
+@media (max-width: 720px) {
+  /* project stats: three columns that fit a phone */
+  .site-stats { gap: 0.6rem; }
+  .site-stats strong { font-size: 1.15rem; overflow-wrap: anywhere; }
+  .site-stats small { font-size: 0.72rem; }
+  .site-inside li { font-size: 0.72rem; }
+
+  /* comparison table: fit the screen instead of scrolling sideways */
+  .cmp { min-width: 0; table-layout: fixed; }
+  .cmp th, .cmp td { padding: 0.75rem 0.3rem; font-size: 0.8rem; }
+  .cmp th:first-child, .cmp td:first-child { width: 42%; padding-left: 0.9rem; }
+  .cmp th { font-size: 0.62rem; letter-spacing: 0; line-height: 1.2; }
+  .cmp th.us { font-size: 0.7rem; }
+  .mk-yes { width: 22px; height: 22px; }
+  .mk-part { font-size: 0.64rem; }
+}
+
+@media (max-width: 600px) {
+  /* chat launcher: compact round button so it covers less content */
+  .chat-launcher { padding: 0; width: 54px; height: 54px; justify-content: center; border-radius: 50%; }
+  .chat-launcher > span:not(.chat-ping) { display: none; }
+  .chatbot { right: 0.8rem; bottom: calc(0.8rem + env(safe-area-inset-bottom, 0px)); }
+  .chat-panel { width: calc(100vw - 1.6rem); height: min(540px, calc(100vh - 6.5rem)); }
+}
+
+@media (max-width: 720px) {
+  /* footer: brand on top, link columns two per row */
+  .footer-top { grid-template-columns: 1fr 1fr !important; gap: 2rem 1.2rem !important; }
+  .footer-top > :first-child { grid-column: 1 / -1; }
+
+  /* project buttons: full width, evenly aligned */
+  .site-btns { flex-direction: column; }
+  .site-btns .btn { width: 100%; justify-content: center; }
+  .pd-cta, .contact-hero-cta, .cta-actions { flex-direction: column; align-items: stretch; }
+  .pd-cta .btn, .contact-hero-cta .btn, .cta-actions .btn, .contact-hero-cta > span, .pd-cta > span { width: 100%; justify-content: center; }
+  .contact-hero-cta > span, .pd-cta > span { display: flex !important; }
+}

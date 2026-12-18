@@ -7,10 +7,6 @@
   z-index: 0;
   pointer-events: none;
 }
-.hero > *:not(.aurora):not(.hero-fx):not(.hero-halo):not(.grid-overlay):not(.particle) {
-  position: relative;
-  z-index: 2;
-}
 
 /* ---------- Tech orbit ---------- */
 .stack-grid, .demo-grid {
